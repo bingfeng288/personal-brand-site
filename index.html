@@ -782,6 +782,109 @@
         }
         .contact-item .call-link span { color: inherit; font-size: inherit; }
 
+        /* 扫码添加 · 渐变取景边框 + 呼吸光晕 + 悬停扫光 */
+        .qr-section { margin-top: 32px; }
+        .qr-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .qr-item { text-align: center; }
+        .qr-card {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            max-width: 132px;
+            padding: 3px;
+            border-radius: 16px;
+            background: var(--brand-gradient, linear-gradient(135deg, #0891B2, #2663EB, #7D3DED));
+            box-shadow: 0 0 0 0 var(--accent-glow, rgba(8, 145, 178, 0.18)), 0 6px 16px -8px rgba(15, 23, 41, 0.22);
+            animation: qrBreathe 3.6s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        .qr-card-inner {
+            position: relative;
+            padding: 9px;
+            border-radius: 13px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+        /* 四角扫码取景角标（内衬恒白，固定深青保证识别与对比） */
+        .qr-card-inner::before {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            pointer-events: none;
+            background:
+                linear-gradient(#0E7490, #0E7490) 0 0 / 12px 2px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 0 0 / 2px 12px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 100% 0 / 12px 2px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 100% 0 / 2px 12px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 0 100% / 12px 2px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 0 100% / 2px 12px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 100% 100% / 12px 2px no-repeat,
+                linear-gradient(#0E7490, #0E7490) 100% 100% / 2px 12px no-repeat;
+            opacity: 0.9;
+        }
+        /* 悬停扫光 */
+        .qr-card-inner::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -60%;
+            width: 45%;
+            height: 140%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-22deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .qr-card img {
+            display: block;
+            width: 100%;
+            max-width: 120px;
+            border-radius: 6px;
+            margin: 0 auto;
+        }
+        .qr-card:hover,
+        .qr-card:focus-within {
+            transform: translateY(-4px);
+            animation-duration: 2s;
+        }
+        .qr-card:hover .qr-card-inner::after,
+        .qr-card:focus-within .qr-card-inner::after {
+            animation: qrSweep 0.85s ease-out;
+        }
+        .qr-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            transition: color var(--transition, 0.2s ease);
+        }
+        .qr-item:hover .qr-label { color: var(--accent, #0891B2); }
+        .qr-item:nth-child(2) .qr-card { animation-delay: 0.45s; }
+        .qr-item:nth-child(3) .qr-card { animation-delay: 0.9s; }
+        @keyframes qrBreathe {
+            0%, 100% {
+                box-shadow: 0 0 0 0 var(--accent-glow, rgba(8, 145, 178, 0.18)), 0 6px 16px -8px rgba(15, 23, 41, 0.22);
+            }
+            50% {
+                box-shadow: 0 0 18px 3px var(--accent-glow, rgba(8, 145, 178, 0.18)), 0 10px 24px -8px var(--accent-glow, rgba(8, 145, 178, 0.18));
+            }
+        }
+        @keyframes qrSweep {
+            0% { left: -60%; opacity: 0; }
+            20% { opacity: 1; }
+            100% { left: 130%; opacity: 0; }
+        }
+
         .contact-form {
             background: var(--card-bg);
             padding: 40px;
@@ -1173,6 +1276,9 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .reveal { opacity: 1; transform: none; transition: none; }
+            .qr-card { animation: none; box-shadow: 0 6px 16px -8px rgba(15, 23, 41, 0.22); }
+            .qr-card:hover, .qr-card:focus-within { transform: none; }
+            .qr-card-inner::after { animation: none !important; opacity: 0; }
         }
 
     </style>
@@ -1828,20 +1934,32 @@
                                 <span data-i18n="contact_response_value">工作日 24 小时内回复</span>
                             </div>
                         </div>
-                        <div style="margin-top: 32px;">
-                            <h4 style="font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 16px;" data-i18n="contact_qr_title">扫码添加</h4>
-                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
-                                <div style="text-align: center;">
-                                    <img src="qr-wechat-work.png" alt="企业微信二维码" style="width: 100%; max-width: 120px; border-radius: 8px; border: 1px solid var(--border); display: block; margin: 0 auto;">
-                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; display: block;" data-i18n="contact_qr_wechat">企业微信</span>
+                        <div class="qr-section">
+                            <h4 class="qr-title" data-i18n="contact_qr_title">扫码添加</h4>
+                            <div class="qr-grid">
+                                <div class="qr-item">
+                                    <div class="qr-card">
+                                        <div class="qr-card-inner">
+                                            <img src="qr-wechat-work.png" alt="企业微信二维码" loading="lazy" decoding="async">
+                                        </div>
+                                    </div>
+                                    <span class="qr-label" data-i18n="contact_qr_wechat">企业微信</span>
                                 </div>
-                                <div style="text-align: center;">
-                                    <img src="qr-feishu.png" alt="飞书二维码" style="width: 100%; max-width: 120px; border-radius: 8px; border: 1px solid var(--border); display: block; margin: 0 auto;">
-                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; display: block;" data-i18n="contact_qr_feishu">飞书</span>
+                                <div class="qr-item">
+                                    <div class="qr-card">
+                                        <div class="qr-card-inner">
+                                            <img src="qr-feishu.png" alt="飞书二维码" loading="lazy" decoding="async">
+                                        </div>
+                                    </div>
+                                    <span class="qr-label" data-i18n="contact_qr_feishu">飞书</span>
                                 </div>
-                                <div style="text-align: center;">
-                                    <img src="qr-dingtalk.jpg" alt="钉钉二维码" style="width: 100%; max-width: 120px; border-radius: 8px; border: 1px solid var(--border); display: block; margin: 0 auto;">
-                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; display: block;" data-i18n="contact_qr_dingtalk">钉钉</span>
+                                <div class="qr-item">
+                                    <div class="qr-card">
+                                        <div class="qr-card-inner">
+                                            <img src="qr-dingtalk.jpg" alt="钉钉二维码" loading="lazy" decoding="async">
+                                        </div>
+                                    </div>
+                                    <span class="qr-label" data-i18n="contact_qr_dingtalk">钉钉</span>
                                 </div>
                             </div>
                         </div>
