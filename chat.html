@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 咨询 · 柳秉含 | AI Consult · Binghan Liu</title>
     <meta name="description" content="柳秉含 AI 分身，解答软件测试、测试基建、无障碍测试相关问题。">
-    <meta name="theme-color" content="#1a365d">
+    <meta name="theme-color" content="#F7FAFC">
     <meta name="author" content="柳秉含">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.one-person-testing.top/chat.html">
@@ -15,26 +15,12 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="https://bingfeng288.github.io/personal-brand-site/favicon.svg">
+    <!-- 双主题设计令牌（与主页共享 auto / light / dark 偏好） -->
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
     <!-- Marked.js: Markdown → HTML -->
     <script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
     <style>
-        :root {
-            --primary: #1a365d;
-            --primary-light: #2c5282;
-            --primary-lighter: #3b6baa;
-            --accent: #c48a1f;
-            --accent-hover: #a67516;
-            --bg: #f5f7fa;
-            --bg-alt: #eaeff5;
-            --text: #1a202c;
-            --text-light: #3d4a5c;
-            --text-muted: #5f6d7e;
-            --border: #d8e0ea;
-            --card-bg: #ffffff;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.08);
-            --radius: 12px;
-            --radius-sm: 8px;
-        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -152,12 +138,12 @@
             flex-shrink: 0;
         }
         .message.user .avatar {
-            background: var(--primary);
-            color: white;
+            background: var(--brand-gradient);
+            color: var(--on-accent);
         }
         .message.assistant .avatar {
             background: var(--accent);
-            color: white;
+            color: var(--on-accent);
         }
         .bubble {
             padding: 12px 16px;
@@ -167,8 +153,8 @@
             word-break: break-word;
         }
         .message.user .bubble {
-            background: var(--primary);
-            color: white;
+            background: var(--step-bg);
+            color: var(--step-text);
             border-bottom-right-radius: 4px;
         }
         .message.assistant .bubble {
@@ -190,8 +176,8 @@
         }
         /* Code blocks */
         .bubble pre {
-            background: #1e293b;
-            color: #e2e8f0;
+            background: var(--code-bg);
+            color: var(--code-text);
             border-radius: var(--radius-sm);
             padding: 0;
             margin: 10px 0;
@@ -211,10 +197,10 @@
             position: absolute;
             top: 6px;
             right: 6px;
-            background: rgba(255,255,255,0.12);
+            background: var(--code-btn-bg);
             border: none;
             border-radius: 4px;
-            color: #94a3b8;
+            color: var(--code-muted);
             font-size: 0.75rem;
             padding: 3px 8px;
             cursor: pointer;
@@ -222,7 +208,7 @@
             transition: opacity 0.2s;
         }
         .bubble pre:hover .copy-code-btn { opacity: 1; }
-        .copy-code-btn:hover { background: rgba(255,255,255,0.22); color: #e2e8f0; }
+        .copy-code-btn:hover { background: var(--code-btn-hover); color: var(--code-text); }
         /* Tables */
         .bubble table {
             width: 100%;
@@ -345,8 +331,8 @@
             border-color: var(--primary-light);
         }
         .send-btn {
-            background: var(--primary);
-            color: white;
+            background: var(--brand-gradient);
+            color: var(--on-accent);
             border: none;
             border-radius: var(--radius);
             padding: 12px 20px;
@@ -356,7 +342,7 @@
             flex-shrink: 0;
             height: 48px;
         }
-        .send-btn:hover { background: var(--primary-light); }
+        .send-btn:hover { filter: brightness(1.08); }
         .send-btn:disabled {
             background: var(--text-muted);
             cursor: not-allowed;
@@ -421,6 +407,11 @@
         <div class="header-subtitle" id="header-subtitle">软件评测师 · 7 年测试经验</div>
     </div>
     <div class="header-right">
+        <button class="theme-toggle" onclick="cycleTheme()" aria-label="切换主题" title="切换主题">
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+            <span class="icon-auto" aria-hidden="true">🖥️</span>
+        </button>
         <button class="lang-toggle" id="lang-toggle" onclick="toggleLang()">EN</button>
     </div>
 </header>
@@ -737,6 +728,8 @@ function applyChatLang() {
 
     // Lang toggle button
     document.getElementById('lang-toggle').textContent = t.lang_switch;
+    // Theme button label follows language
+    if (typeof window.updateThemeLabels === 'function') window.updateThemeLabels();
 }
 
 function toggleLang() {
