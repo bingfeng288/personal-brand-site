@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>官网 AI 咨询接入本地 Ollama · 配置说明</title>
+<style>
+:root{--navy:#0f2027;--primary:#1a365d;--accent:#c9a84c;--accent2:#f0d78c;--bg:#f6f8fb;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--ok:#16a34a;--warn:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:linear-gradient(135deg,var(--navy),var(--primary));color:#fff;padding:44px 24px 38px}
+.wrap{max-width:960px;margin:0 auto}
+header .tag{display:inline-block;font-size:.78rem;letter-spacing:.1em;color:var(--accent2);border:1px solid rgba(240,215,140,.4);padding:3px 10px;border-radius:20px;margin-bottom:12px}
+header h1{font-size:1.85rem;font-weight:700;margin-bottom:8px}
+header p{color:#cbd5e1;font-size:.95rem}
+main{padding:32px 24px 60px}
+section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(15,32,39,.04)}
+h2{font-size:1.15rem;color:var(--primary);margin-bottom:14px;padding-left:12px;border-left:3px solid var(--accent)}
+p{margin-bottom:10px;font-size:.93rem}
+ul,ol{margin:8px 0 8px 22px;font-size:.92rem}
+li{margin-bottom:6px}
+code{background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}
+pre{background:#0f2027;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:.84rem;line-height:1.6;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}
+th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#f8fafc;color:var(--primary);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.node{background:linear-gradient(135deg,#1a365d,#2d5a87);color:#fff;padding:9px 14px;border-radius:9px;font-size:.86rem;font-weight:500}
+.node.local{background:linear-gradient(135deg,#9a7420,#c9a84c);color:#fff}
+.arrow{color:var(--accent);font-weight:700}
+.badge{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:12px;font-weight:600}
+.badge.ok{background:#dcfce7;color:var(--ok)}
+.badge.warn{background:#fef3c7;color:var(--warn)}
+.note{background:#fffbeb;border-left:3px solid var(--warn);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.88rem;margin:12px 0}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.file{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.86rem}
+.file b{display:block;color:var(--primary);margin-bottom:2px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+@media(max-width:640px){.files{grid-template-columns:1fr}section{padding:20px 18px}header h1{font-size:1.45rem}table{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">LOCAL AI · TUNNEL · PROXY</span>
+  <h1>官网 AI 咨询接入本地 Ollama</h1>
+  <p>模型 <b>lfm3-omni:2b-nvfp4</b> ｜ 链路、安全边界与一键运维说明</p>
+</div></header>
+<main class="wrap">
+
+<section>
+  <h2>一、链路与核心技术决策</h2>
+  <div class="flow">
+    <span class="node">官网 chat.html</span><span class="arrow">→</span>
+    <span class="node">公网隧道</span><span class="arrow">→</span>
+    <span class="node local">本地安全代理 :8787</span><span class="arrow">→</span>
+    <span class="node local">Ollama :11434</span><span class="arrow">→</span>
+    <span class="node local">lfm3-omni:2b-nvfp4</span>
+  </div>
+  <p><b>为什么没有直接用 ngrok？</b> 按第一性原理，隧道只需要解决「把本地端口安全映射到公网」这一件事，判断标准是：能否立刻跑通、是否需要账号、免费额度与稳定性：</p>
+  <table>
+    <tr><th>方案</th><th>安装/账号</th><th>现状实测</th><th>适用性</th></tr>
+    <tr><td><b>localhost.run</b>（SSH 反隧道）</td><td>零安装、零注册，macOS 自带 ssh</td><td><span class="badge ok">已跑通</span> 端到端验证通过</td><td>当前默认；免费域名会轮换、忙时限速</td></tr>
+    <tr><td>cloudflared Quick Tunnel</td><td>已安装，无需账号</td><td><span class="badge warn">429 限流</span> 出口 IP 触发 error 1015</td><td>限流解除后可用</td></tr>
+    <tr><td>ngrok</td><td>需安装 + 注册 authtoken</td><td>未安装</td><td>付费可拿固定域名，适合长期</td></tr>
+    <tr><td>Cloudflare Named Tunnel</td><td>需 Cloudflare 账号 + 域名接入</td><td>未配置</td><td>免费固定域名，长期最稳</td></tr>
+  </table>
+  <p>脚本已同时支持 <code>localhost.run</code> / <code>cloudflared</code> / <code>ngrok</code> 三种 provider，一条命令切换。</p>
+</section>
+
+<section>
+  <h2>二、安全边界（必须讲清的事实）</h2>
+  <p><b>静态前端 + 动态隧道中，不存在能保密的前端密钥。</b> 任何写进 <code>chat.html</code> 并推到 GitHub 的 token 都是公开的，把它当「防截取密钥」是自欺欺人。因此代理采用分层防护：</p>
+  <ul>
+    <li><b>Origin 白名单</b>：只允许官网域名与本地调试，挡住跨站网页盗用（实测 <code>https://evil.com</code> → 403）</li>
+    <li><b>单 IP 限流 20 次/分 + 每日总量硬顶 500 次</b>：防止被刷爆本机</li>
+    <li><b>服务端强制注入 SYSTEM_PROMPT</b>：前端传入的 system 消息会被丢弃，人设无法绕过</li>
+    <li><b>锁定模型 <code>lfm3-omni:2b-nvfp4</code></b>：外部无法调用机器上其他 36 个大模型</li>
+    <li><b>锁 <code>num_ctx=4096</code></b>：遵守本地 Ollama 内存约定，避免大上下文撑爆统一内存</li>
+    <li><b>管理接口 <code>/release</code> 用本地随机 Bearer Token</b>（<code>config.json</code>，已 gitignore），用于主动释放模型内存</li>
+    <li>不记录对话正文，仅统计请求数</li>
+  </ul>
+  <div class="note">若将来恢复 EdgeOne 边缘函数中转（<code>/api/chat</code>），可设 <code>REQUIRE_CHAT_TOKEN=true</code> 开启强鉴权，此时 token 只存服务端、前端零密钥。前提是先关闭 EdgeOne 项目的 401 访问鉴权。</div>
+</section>
+
+<section>
+  <h2>三、文件清单</h2>
+  <div class="files">
+    <div class="file"><b>local-ai-server/proxy.js</b>零依赖 Node 安全代理，OpenAI 兼容接口</div>
+    <div class="file"><b>local-ai-server/system-prompt.txt</b>从 chat.html 提取的 AI 分身人设</div>
+    <div class="file"><b>local-ai-server/config.json</b>本地随机管理令牌（已 gitignore，绝不入库）</div>
+    <div class="file"><b>start-local-ai.sh</b>一键启动/停止/切回云端，自动回写隧道 URL</div>
+    <div class="file"><b>chat.html</b>新增 <code>AI_API_BASE</code> 常量与双语离线提示</div>
+    <div class="file"><b>.gitignore</b>新增忽略本地代理配置与日志</div>
+  </div>
+</section>
+
+<section>
+  <h2>四、日常操作（可执行命令）</h2>
+  <pre># 启动（默认 localhost.run，自动起代理 + 隧道 + 回写 chat.html）
+./start-local-ai.sh
+
+# 切换 provider
+./start-local-ai.sh --provider=cloudflared
+brew install ngrok &amp;&amp; ngrok config add-authtoken &lt;你的token&gt;
+./start-local-ai.sh --provider=ngrok
+
+# 验证公网链路
+curl -s https://&lt;当前隧道域名&gt;/health
+
+# 主动释放模型内存（token 见 local-ai-server/config.json）
+curl -X POST -H "Authorization: Bearer &lt;token&gt;" https://&lt;当前隧道域名&gt;/release
+
+# 停止 / 切回云端 EdgeOne /api/chat
+./start-local-ai.sh --stop
+./start-local-ai.sh --revert</pre>
+  <p>当前隧道地址以 <code>chat.html</code> 中的 <code>AI_API_BASE</code> 为准。隧道每次重启可能分配新域名，重跑脚本即可自动同步；确认聊天正常后执行 <code>git add chat.html &amp;&amp; git commit &amp;&amp; git push</code> 让线上生效。</p>
+</section>
+
+<section>
+  <h2>五、验证结果与遗留项</h2>
+  <ul>
+    <li><span class="badge ok">通过</span> 本地模型 OpenAI 兼容接口（1.6s 首响，中文正常）</li>
+    <li><span class="badge ok">通过</span> 服务端人设强制注入（前端伪造 system 无效）、模型锁定、Origin 403、管理令牌 401</li>
+    <li><span class="badge ok">通过</span> 公网端到端：Playwright 浏览器提问 → 隧道 → 本地模型 → 以「柳秉含的专业分身」身份回复；中英切换正常；聊天链路零报错</li>
+  </ul>
+  <div class="note"><b>遗留项 1：</b><code>mars-ai-chat</code> EdgeOne 项目仍处 401 鉴权模式，导致官网旧 <code>/api/chat</code> 与自建计数上报不可用。当前已通过本地隧道绕开，官网 AI 咨询可用。<br>
+  <b>遗留项 2：</b>localhost.run 免费域名会定期轮换且忙时限速。若要长期稳定，推荐 Cloudflare Named Tunnel（免费固定域名）或 ngrok 付费固定域名。</div>
+</section>
+
+</main>
+<footer>Binghan Liu · 本地 AI 咨询接入说明 · 2026-12-22</footer>
+</body>
+</html>

@@ -456,6 +456,11 @@
 let conversationHistory = [];
 let isLoading = false;
 
+// ======================== API Endpoint ========================
+// LOCAL_AI_ENDPOINT_START（start-local-ai.sh 会自动更新此行；留空则回退到 EdgeOne '/api/chat'）
+const AI_API_BASE = 'https://1f32bfafc3ab25.app.lhr.life';
+// LOCAL_AI_ENDPOINT_END
+
 // ======================== System Prompt ========================
 const SYSTEM_PROMPT = `你是柳秉含（Mars）的 AI 分身，代表他与潜在客户沟通。
 
@@ -538,7 +543,10 @@ async function sendMessage() {
     ];
 
     try {
-        const response = await fetch('/api/chat', {
+        const endpoint = AI_API_BASE
+            ? AI_API_BASE.replace(/\/$/, '') + '/v1/chat/completions'
+            : '/api/chat';
+        const response = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ messages }),
@@ -563,7 +571,10 @@ async function sendMessage() {
         }
     } catch (e) {
         removeTyping();
-        appendMessage('assistant', '⚠️ 调用 AI 接口时出错：' + e.message + '\n\n请稍后重试。');
+        const offlineMsg = currentChatLang === 'en'
+            ? '⚠️ AI avatar is temporarily offline. Please try again later.'
+            : '⚠️ AI 分身暂时离线，请稍后再试。';
+        appendMessage('assistant', offlineMsg + '\n\n`' + e.message + '`');
     } finally {
         isLoading = false;
         document.getElementById('send-btn').disabled = false;
