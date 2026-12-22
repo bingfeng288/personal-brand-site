@@ -89,6 +89,10 @@
     --call-text: #FFFFFF;
     --call-glow: rgba(14, 116, 144, 0.26);
     --call-ring: rgba(8, 145, 178, 0.38);
+    --copied-bg: linear-gradient(135deg, #E0F2FF 0%, #DBEAFE 100%);
+    --copied-text: #0B647C;
+    --copied-border: rgba(8, 145, 178, 0.52);
+    --copied-glow: rgba(8, 145, 178, 0.18);
 
     --footer-bg: #0F1729;
     --footer-text: #F7FAFC;
@@ -174,6 +178,10 @@
     --call-text: #081426;
     --call-glow: rgba(33, 212, 237, 0.28);
     --call-ring: rgba(33, 212, 237, 0.48);
+    --copied-bg: linear-gradient(135deg, rgba(33, 212, 237, 0.18) 0%, rgba(59, 130, 245, 0.18) 100%);
+    --copied-text: #67E8F9;
+    --copied-border: rgba(33, 212, 237, 0.52);
+    --copied-glow: rgba(33, 212, 237, 0.22);
 
     --footer-bg: #060D1A;
     --footer-text: #F7FAFC;
@@ -244,6 +252,10 @@
         --call-text: #081426;
         --call-glow: rgba(33, 212, 237, 0.28);
         --call-ring: rgba(33, 212, 237, 0.48);
+        --copied-bg: linear-gradient(135deg, rgba(33, 212, 237, 0.18) 0%, rgba(59, 130, 245, 0.18) 100%);
+        --copied-text: #67E8F9;
+        --copied-border: rgba(33, 212, 237, 0.52);
+        --copied-glow: rgba(33, 212, 237, 0.22);
 
         --footer-bg: #060D1A;
         --footer-text: #F7FAFC;
