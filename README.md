@@ -82,7 +82,7 @@ python3 -m http.server 8080
 
 ### 正式站点（EdgeOne Pages）
 
-正式域名 `https://www.one-person-testing.top/` 由 EdgeOne Pages 托管。**Upload 类型项目不会随 GitHub push 自动更新**，每次修改后需执行：
+正式域名 `https://www.one-person-testing.top/` 由 EdgeOne Pages 托管，当前已与仓库保持同步。若遇到线上样式与本地不一致（多为浏览器或 CDN 缓存旧版 `theme.css`），先强制刷新；仍不同步时执行：
 
 ```bash
 npx edgeone pages deploy . -n mars-ai-chat
