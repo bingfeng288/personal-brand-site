@@ -789,28 +789,36 @@
         }
 
 
-        /* Call link button */
+        /* Call link button · 品牌青蓝渐变胶囊 */
         .call-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 10px 22px;
-            background: var(--success);
-            color: var(--on-accent);
-            border-radius: var(--radius-sm);
+            gap: 8px;
+            padding: 11px 24px;
+            background: var(--call-bg);
+            color: var(--call-text);
+            border: 1px solid transparent;
+            border-radius: var(--radius-pill);
             font-weight: 600;
             font-size: 0.9375rem;
+            letter-spacing: 0.01em;
             text-decoration: none;
-            transition: all var(--transition);
-            box-shadow: 0 4px 12px rgba(22,163,74,0.35);
+            transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+            box-shadow: 0 6px 18px -4px var(--call-glow), inset 0 1px 0 rgba(255,255,255,0.24);
             min-height: 44px;
         }
         .call-link:hover {
-            background: var(--success);
-            color: var(--on-accent);
-            filter: brightness(0.92);
-            transform: translateY(-1px);
+            color: var(--call-text);
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -4px var(--call-glow), inset 0 1px 0 rgba(255,255,255,0.32);
         }
+        .call-link:active { transform: translateY(0); }
+        .call-link:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--call-ring), 0 6px 18px -4px var(--call-glow);
+        }
+        .call-link svg { width: 17px; height: 17px; flex-shrink: 0; }
         .copy-wechat-btn {
             display: inline-flex;
             align-items: center;
@@ -1731,7 +1739,7 @@
                             <div>
                                 <strong data-i18n="contact_phone_label">手机</strong>
                                 <div style="margin-top: 8px;">
-                                    <a href="tel:18336972050" class="call-link">📞 <span data-i18n="contact_call">立即拨打</span> 18336972050</a>
+                                    <a href="tel:18336972050" class="call-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="contact_call">立即拨打</span> 18336972050</a>
                                 </div>
                             </div>
                         </div>
