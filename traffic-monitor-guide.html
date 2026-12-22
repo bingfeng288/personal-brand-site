@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网站流量监测 · 配置说明</title>
+<style>
+    :root {
+        --navy: #1a365d;
+        --navy-2: #2c5282;
+        --gold: #c48a1f;
+        --gold-light: #f0d78c;
+        --ink: #1a202c;
+        --muted: #5f6d7e;
+        --line: #d8e0ea;
+        --bg: #f5f7fa;
+        --card: #ffffff;
+        --ok: #16a34a;
+        --ok-bg: #eaf7ef;
+        --todo: #b45309;
+        --todo-bg: #fdf4e3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+    header {
+        background: linear-gradient(135deg, #0f2027 0%, var(--navy) 55%, var(--navy-2) 100%);
+        color: #fff;
+        padding: 48px 20px 40px;
+        margin-bottom: 32px;
+    }
+    header .inner { max-width: 900px; margin: 0 auto; }
+    .kicker { color: var(--gold-light); font-size: 13px; letter-spacing: 2px; font-weight: 600; }
+    header h1 { font-size: 30px; margin: 8px 0 10px; font-weight: 700; }
+    header p { color: #d7e2ee; font-size: 15px; max-width: 640px; }
+    .meta { margin-top: 18px; font-size: 13px; color: #a9bdd2; }
+    .meta b { color: var(--gold-light); font-weight: 600; }
+
+    section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px 28px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    h2 {
+        font-size: 19px; color: var(--navy); margin-bottom: 16px;
+        padding-left: 12px; border-left: 4px solid var(--gold);
+    }
+    h3 { font-size: 15px; color: var(--navy-2); margin: 18px 0 8px; }
+    p { margin-bottom: 10px; font-size: 14px; }
+    ul, ol { margin: 8px 0 8px 22px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+    .lead { color: var(--muted); }
+
+    .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 14px 0; }
+    .flow .node {
+        flex: 1 1 180px; background: #f8fafc; border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px; min-width: 160px;
+    }
+    .flow .node .tag { font-size: 11px; color: #fff; background: var(--navy-2); padding: 2px 8px; border-radius: 20px; }
+    .flow .node .tag.gold { background: var(--gold); }
+    .flow .node h4 { font-size: 14px; margin: 8px 0 4px; }
+    .flow .node p { font-size: 12px; color: var(--muted); margin: 0; }
+    .arrow { align-self: center; color: var(--gold); font-size: 20px; font-weight: 700; }
+
+    .status {
+        display: inline-block; font-size: 12px; font-weight: 600;
+        padding: 3px 10px; border-radius: 20px; margin-left: 8px; vertical-align: middle;
+    }
+    .status.done { color: var(--ok); background: var(--ok-bg); }
+    .status.todo { color: var(--todo); background: var(--todo-bg); }
+
+    .step { border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; background: #fffdf8; }
+    .step .badge { display: inline-block; background: var(--gold); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .step.a { border-left-color: var(--navy-2); background: #f7fafc; }
+    .step.a .badge { background: var(--navy-2); }
+
+    code {
+        font-family: "SF Mono", Consolas, "Liberation Mono", monospace;
+        background: #eef2f7; color: #1a365d; padding: 2px 6px; border-radius: 5px; font-size: 13px;
+    }
+    pre {
+        background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 16px 18px;
+        overflow-x: auto; font-size: 12.5px; line-height: 1.6; margin: 10px 0;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    pre .hl { color: var(--gold-light); font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--navy); background: #f8fafc; font-weight: 600; }
+    td.mono { font-family: "SF Mono", Consolas, monospace; font-size: 12px; }
+
+    .note { background: #fdf4e3; border: 1px solid #f0d78c; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #7c5310; margin-top: 12px; }
+    .note b { color: var(--todo); }
+    .privacy { background: #eaf7ef; border: 1px solid #b7e4c7; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #166534; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+
+    @media (max-width: 640px) {
+        header h1 { font-size: 24px; }
+        section { padding: 20px 18px; }
+        .flow .arrow { display: none; }
+    }
+    @media print {
+        body { background: #fff; }
+        header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        section { break-inside: avoid; box-shadow: none; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <div class="inner">
+        <div class="kicker">ONE-PERSON TESTING · 运营监测</div>
+        <h1>网站流量监测 · 配置说明</h1>
+        <p>一套「第三方行为分析 + 自建匿名计数」的双轨方案。代码已全部埋好，本文说明剩下两个需要你本人开通的开关。</p>
+        <div class="meta">目标站点 <b>www.one-person-testing.top</b> · 计数后端 <b>mars-ai-chat EdgeOne 项目</b> · 更新于 2026-12-22</div>
+    </div>
+</header>
+
+<div class="wrap">
+
+    <section>
+        <h2>一、整体架构</h2>
+        <p class="lead">主站是 GitHub Pages 静态托管，本身跑不了边缘函数；因此计数 API 放在已有的 <code>mars-ai-chat</code> EdgeOne 项目上，主站页面跨域上报。</p>
+        <div class="flow">
+            <div class="node"><span class="tag gold">访问</span><h4>三个页面埋点</h4><p>index / chat / thanks 加载 analytics.js</p></div>
+            <div class="arrow">→</div>
+            <div class="node"><span class="tag">写入</span><h4>/api/track</h4><p>EdgeOne 边缘函数写入 KV</p></div>
+            <div class="arrow">→</div>
+            <div class="node"><span class="tag">读取</span><h4>/api/stats</h4><p>返回总量 + 按天明细</p></div>
+        </div>
+        <p>两套数据互为补充：</p>
+        <table>
+            <thead><tr><th>方案</th><th>能看到什么</th><th>数据归属</th><th>状态</th></tr></thead>
+            <tbody>
+                <tr><td><b>微软 Clarity</b></td><td>实时访客、来源、搜索词、点击热力图、录屏</td><td>微软（免费）</td><td><span class="status todo">待填项目 ID</span></td></tr>
+                <tr><td><b>自建匿名计数</b></td><td>PV / UV / 来源 / 页面 / 国家，无 Cookie 无指纹</td><td>自己的 EdgeOne KV</td><td><span class="status todo">待开通 KV</span></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>二、已经做好的部分 <span class="status done">代码就绪</span></h2>
+        <ul>
+            <li><code>analytics.js</code>：统一埋点脚本，集中配置，Clarity ID 留空时自动跳过、不报错。</li>
+            <li><code>edge-functions/api/track.js</code>：计数写入端，IP 单向哈希去重 UV、不存明文 IP；KV 未绑定时优雅降级。</li>
+            <li><code>edge-functions/api/stats.js</code>：数据读取端，返回 JSON。</li>
+            <li>三个页面（index / chat / thanks）已在 <code>&lt;/body&gt;</code> 前接入脚本。</li>
+            <li>全部文件已通过语法检查。</li>
+        </ul>
+        <p class="lead">也就是说：剩下的是两个「开通 + 填 ID」的动作，做完就能看到数据。</p>
+    </section>
+
+    <section>
+        <h2>三、待你操作（2 步）</h2>
+
+        <div class="step a">
+            <span class="badge">步骤 A · 免费、约 3 分钟</span>
+            <h3>申请微软 Clarity，拿到项目 ID</h3>
+            <ol>
+                <li>打开 <code>clarity.microsoft.com</code>，用微软账号登录（没有就注册一个）。</li>
+                <li>点「Create project」，填入网站名称、网址 <code>www.one-person-testing.top</code>、选择行业。</li>
+                <li>创建后会生成一串 <b>项目 ID</b>（形如 <code>a1b2c3d4e5</code>），复制它。</li>
+                <li>把 ID 填进 <code>analytics.js</code> 第 12 行：</li>
+            </ol>
+            <pre><code>var CFG = {
+    clarityId: <span class="hl">'在这里填入你的项目 ID'</span>,
+    selfTrack: true,
+    ...
+};</code></pre>
+            <p class="lead">保存后 push 到 GitHub，主站自动部署即生效。Clarity 无需网站备案。</p>
+        </div>
+
+        <div class="step">
+            <span class="badge">步骤 B · 需申请白名单</span>
+            <h3>开通 EdgeOne KV 并绑定变量</h3>
+            <ol>
+                <li>在 EdgeOne 控制台进入 <b>KV 存储</b> 页面，点「立即申请」开通账户（当前为内测/白名单，个人账号可能需要提交申请，审核通过后可用）。</li>
+                <li>创建一个命名空间，名称例如 <code>traffic</code>，记下它。</li>
+                <li>进入 <code>mars-ai-chat</code> 项目 → 边缘函数 / KV 绑定，把命名空间绑定到环境变量名 <code>TRAFFIC_KV</code>（与代码里 <code>KV_BINDING</code> 一致）。</li>
+                <li>重新部署：<code>npx edgeone pages deploy . -n mars-ai-chat</code>。</li>
+            </ol>
+            <p class="lead">绑定完成后计数自动开始累积；没绑定时接口返回 <code>ok:false</code>，页面一切正常。</p>
+            <div class="note"><b>如果 KV 申请不下来：</b>自建计数这一路会一直处于降级状态（不影响 Clarity）。可先用 Clarity 满足日常监测；等 KV 开通后再启用，或改用其他免费计数服务。</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>四、怎么查看数据</h2>
+        <h3>Clarity（行为分析）</h3>
+        <p>回到 <code>clarity.microsoft.com</code> 项目面板，可看到实时在线人数、访问量、来源、搜索关键词、点击热力图和会话录屏。</p>
+        <h3>自建计数（PV/UV）</h3>
+        <p>浏览器打开下面地址，返回 JSON：</p>
+        <pre><code>https://mars-ai-chat-ykcfxzbb.edgeone.run/api/stats</code></pre>
+        <p>返回示例：</p>
+        <pre><code>{
+  "ok": true,
+  "pv": 128,
+  "uv": 73,
+  "days": {
+    "2026-12-22": { "pv": 12, "uv": 8 }
+  }
+}</code></pre>
+        <p class="lead"><code>pv</code>=累计浏览量，<code>uv</code>=累计独立访客，<code>days</code>=按天明细。字段会随访问增长。</p>
+    </section>
+
+    <section>
+        <h2>五、隐私说明</h2>
+        <div class="privacy">
+            自建计数不写 Cookie、不做设备指纹、不存明文 IP：访客 ID 仅存于会话级 <code>sessionStorage</code>（关闭标签页即失效），服务端只保存 IP 的单向哈希用于当天去重，且每天自动更换键。看板只暴露聚合数字，不含任何访客身份信息。Clarity 属第三方工具，其行为受微软隐私政策约束。
+        </div>
+    </section>
+
+    <footer>柳秉含 · AI 加速测试交付 · www.one-person-testing.top</footer>
+</div>
+</body>
+</html>
