@@ -2466,7 +2466,7 @@
                 function showCopied() {
                     btn.classList.add('copied');
                     const original = btn.textContent;
-                    btn.textContent = '✅ 已复制';
+                    btn.textContent = currentLang === 'en' ? '✅ Copied' : '✅ 已复制';
                     setTimeout(() => {
                         btn.classList.remove('copied');
                         btn.textContent = original;
@@ -2477,14 +2477,14 @@
                         const ta = document.createElement('textarea');
                         ta.value = wechatId; ta.style.cssText = 'position:fixed;opacity:0';
                         document.body.appendChild(ta); ta.select();
-                        try { document.execCommand('copy'); showCopied(); } catch(e) { alert('微信号：' + wechatId); }
+                        try { document.execCommand('copy'); showCopied(); } catch(e) { alert((currentLang === 'en' ? 'WeChat ID: ' : '微信号：') + wechatId); }
                         document.body.removeChild(ta);
                     });
                 } else {
                     const ta = document.createElement('textarea');
                     ta.value = wechatId; ta.style.cssText = 'position:fixed;opacity:0';
                     document.body.appendChild(ta); ta.select();
-                    try { document.execCommand('copy'); showCopied(); } catch(e) { alert('微信号：' + wechatId); }
+                    try { document.execCommand('copy'); showCopied(); } catch(e) { alert((currentLang === 'en' ? 'WeChat ID: ' : '微信号：') + wechatId); }
                     document.body.removeChild(ta);
                 }
             });
