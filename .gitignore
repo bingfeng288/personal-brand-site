@@ -14,3 +14,7 @@ ima-upload/
 
 # WorkBuddy memory (local session context, may contain sensitive data)
 .workbuddy/
+
+# macOS system files
+.DS_Store
+**/.DS_Store
