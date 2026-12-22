@@ -1,0 +1,283 @@
+/* ==========================================================================
+   柳秉含个人品牌站 · 双主题设计令牌
+   来源：Ardot《柳秉含个人品牌站 · 多端 UI 设计》Theme 变量集（Dark / Light）
+   Dark  : https://ardot.tencent.com/file/760820686100918
+   用法：任意页面引入本文件，通过 <html data-theme="dark|light"> 或系统偏好切换。
+   未设置 data-theme 时跟随系统（auto）；用户选择保存在 localStorage['theme']。
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* ---- Ardot Theme · Light（权威令牌，与导出一致） ---- */
+    --Theme-bgCanvas: #F7FAFC;
+    --Theme-bgChrome: #E8F0F7;
+    --Theme-bgPill: #FFFFFF;
+    --Theme-bgCard: #FFFFFF;
+    --Theme-bgElevated: #F0F5FF;
+    --Theme-bgBadge: #E0F2FF;
+    --Theme-bgBubble: #DBEBFF;
+    --Theme-borderSubtle: #CCD6E0;
+    --Theme-textPrimary: #0F1729;
+    --Theme-textBody: #334254;
+    --Theme-textMuted: #475469;
+    --Theme-textSubtle: #63758C;
+    --Theme-textSoft: #334254;
+    --Theme-accent: #0891B2;
+    --Theme-accentDeep: #145E75;
+    --Theme-brandBlue: #2663EB;
+    --Theme-brandPurple: #7D3DED;
+    --Theme-brandGreen: #059669;
+    --Theme-onAccent: #081426;
+    --Theme-dotTexture: #0385C7;
+
+    /* ---- 站点语义别名（Light） ---- */
+    --bg: var(--Theme-bgCanvas);
+    --bg-alt: var(--Theme-bgElevated);
+    --bg-dark: #0F1729;
+    --card-bg: var(--Theme-bgCard);
+    --surface-chrome: var(--Theme-bgChrome);
+    --surface-pill: var(--Theme-bgPill);
+    --surface-badge: var(--Theme-bgBadge);
+    --surface-bubble: var(--Theme-bgBubble);
+    --border: var(--Theme-borderSubtle);
+
+    --text: var(--Theme-textPrimary);
+    --text-light: var(--Theme-textBody);
+    --text-soft: var(--Theme-textSoft);
+    --text-muted: var(--Theme-textMuted);
+    --text-subtle: var(--Theme-textSubtle);
+
+    --primary: #1E40AF;
+    --primary-light: #2663EB;
+    --primary-lighter: #0891B2;
+    --accent: var(--Theme-accent);
+    --accent-hover: var(--Theme-accentDeep);
+    --on-accent: var(--Theme-onAccent);
+    --accent-light: rgba(8, 145, 178, 0.10);
+    --accent-border: rgba(8, 145, 178, 0.28);
+    --accent-glow: rgba(8, 145, 178, 0.18);
+    --brand-gradient: linear-gradient(135deg, #0891B2 0%, #2663EB 55%, #7D3DED 100%);
+
+    --success: var(--Theme-brandGreen);
+    --success-light: rgba(5, 150, 105, 0.10);
+    --danger: #DC2626;
+    --danger-light: rgba(220, 38, 38, 0.10);
+
+    /* Hero / CTA / 深色区块（浅色主题下保持明亮画布 + 点阵纹理） */
+    --nav-bg: rgba(247, 250, 252, 0.94);
+    --hero-bg: linear-gradient(135deg, #F7FAFC 0%, #E8F0F7 100%);
+    --hero-glow: rgba(8, 145, 178, 0.16);
+    --hero-text: var(--Theme-textPrimary);
+    --hero-text-soft: var(--Theme-textBody);
+    --hero-text-muted: var(--Theme-textMuted);
+    --hero-card-bg: rgba(255, 255, 255, 0.82);
+    --hero-card-border: rgba(8, 145, 178, 0.18);
+    --hero-outline-border: rgba(15, 23, 41, 0.28);
+    --hero-outline-hover-bg: rgba(8, 145, 178, 0.08);
+
+    --cta-bg: linear-gradient(135deg, #E0F2FF 0%, #F0F5FF 55%, #E8F0F7 100%);
+    --cta-text: var(--Theme-textPrimary);
+    --cta-text-soft: var(--Theme-textBody);
+    --diff-bg: linear-gradient(135deg, #E0F2FF 0%, #DBEBFF 100%);
+    --diff-text: var(--Theme-textPrimary);
+    --diff-text-soft: var(--Theme-textBody);
+    --step-bg: linear-gradient(135deg, #0891B2, #2663EB);
+    --step-text: #FFFFFF;
+
+    --footer-bg: #0F1729;
+    --footer-text: #F7FAFC;
+    --footer-text-soft: #CBD6E0;
+    --footer-link: #94A3B8;
+
+    /* 代码区块在双主题下统一使用深墨底，保证可读性 */
+    --code-bg: #0F1729;
+    --code-text: #E3E8F0;
+    --code-muted: #94A3B8;
+    --code-btn-bg: rgba(255, 255, 255, 0.12);
+    --code-btn-hover: rgba(255, 255, 255, 0.22);
+
+    /* 圆角与阴影 */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-card: 24px;
+    --radius-pill: 50px;
+    --radius-full: 100px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 41, 0.06), 0 1px 2px rgba(15, 23, 41, 0.04);
+    --shadow: 0 4px 6px -1px rgba(15, 23, 41, 0.08), 0 2px 4px -1px rgba(15, 23, 41, 0.04);
+    --shadow-lg: 0 20px 25px -5px rgba(15, 23, 41, 0.10), 0 10px 10px -5px rgba(15, 23, 41, 0.04);
+    --transition: 0.2s ease;
+    --transition-slow: 0.3s ease;
+}
+
+/* ---- Ardot Theme · Dark（手动指定） ---- */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --Theme-bgCanvas: #0A1221;
+    --Theme-bgChrome: #121A2B;
+    --Theme-bgPill: #1C2942;
+    --Theme-bgCard: #121F33;
+    --Theme-bgElevated: #172642;
+    --Theme-bgBadge: #0F263D;
+    --Theme-bgBubble: #1C3657;
+    --Theme-borderSubtle: #293B59;
+    --Theme-textPrimary: #F7FAFC;
+    --Theme-textBody: #E3E8F0;
+    --Theme-textMuted: #94A3B8;
+    --Theme-textSubtle: #63758C;
+    --Theme-textSoft: #CCD6E0;
+    --Theme-accent: #21D4ED;
+    --Theme-accentDeep: #0F2945;
+    --Theme-brandBlue: #3B82F5;
+    --Theme-brandPurple: #8C5CF5;
+    --Theme-brandGreen: #33D499;
+    --Theme-onAccent: #081426;
+    --Theme-dotTexture: #38BDF7;
+
+    --bg-dark: #060D1A;
+    --primary: #7DD3FC;
+    --primary-light: #38BDF8;
+    --primary-lighter: #22D3EE;
+    --accent: var(--Theme-accent);
+    --accent-hover: #38BDF8;
+    --accent-light: rgba(33, 212, 237, 0.12);
+    --accent-border: rgba(33, 212, 237, 0.34);
+    --accent-glow: rgba(33, 212, 237, 0.22);
+    --brand-gradient: linear-gradient(135deg, #21D4ED 0%, #3B82F5 55%, #8C5CF5 100%);
+
+    --success: var(--Theme-brandGreen);
+    --success-light: rgba(51, 212, 153, 0.12);
+    --danger: #F87171;
+    --danger-light: rgba(248, 113, 113, 0.12);
+
+    --nav-bg: rgba(10, 18, 33, 0.94);
+    --hero-bg: linear-gradient(135deg, #0A1221 0%, #122744 58%, #0A1221 100%);
+    --hero-glow: rgba(33, 212, 237, 0.16);
+    --hero-outline-border: rgba(204, 214, 224, 0.34);
+    --hero-outline-hover-bg: rgba(33, 212, 237, 0.10);
+
+    --cta-bg: linear-gradient(135deg, #0F263D 0%, #172642 55%, #0A1221 100%);
+    --diff-bg: linear-gradient(135deg, #172642 0%, #1A2E4F 100%);
+    --step-bg: linear-gradient(135deg, #21D4ED, #3B82F5);
+    --step-text: #081426;
+
+    --footer-bg: #060D1A;
+    --footer-text: #F7FAFC;
+    --footer-text-soft: #CBD6E0;
+    --footer-link: #94A3B8;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.40);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.50);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.60);
+}
+
+/* ---- 自动模式：跟随系统 ---- */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --Theme-bgCanvas: #0A1221;
+        --Theme-bgChrome: #121A2B;
+        --Theme-bgPill: #1C2942;
+        --Theme-bgCard: #121F33;
+        --Theme-bgElevated: #172642;
+        --Theme-bgBadge: #0F263D;
+        --Theme-bgBubble: #1C3657;
+        --Theme-borderSubtle: #293B59;
+        --Theme-textPrimary: #F7FAFC;
+        --Theme-textBody: #E3E8F0;
+        --Theme-textMuted: #94A3B8;
+        --Theme-textSubtle: #63758C;
+        --Theme-textSoft: #CCD6E0;
+        --Theme-accent: #21D4ED;
+        --Theme-accentDeep: #0F2945;
+        --Theme-brandBlue: #3B82F5;
+        --Theme-brandPurple: #8C5CF5;
+        --Theme-brandGreen: #33D499;
+        --Theme-onAccent: #081426;
+        --Theme-dotTexture: #38BDF7;
+
+        --bg-dark: #060D1A;
+        --primary: #7DD3FC;
+        --primary-light: #38BDF8;
+        --primary-lighter: #22D3EE;
+        --accent: var(--Theme-accent);
+        --accent-hover: #38BDF8;
+        --accent-light: rgba(33, 212, 237, 0.12);
+        --accent-border: rgba(33, 212, 237, 0.34);
+        --accent-glow: rgba(33, 212, 237, 0.22);
+        --brand-gradient: linear-gradient(135deg, #21D4ED 0%, #3B82F5 55%, #8C5CF5 100%);
+
+        --success: var(--Theme-brandGreen);
+        --success-light: rgba(51, 212, 153, 0.12);
+        --danger: #F87171;
+        --danger-light: rgba(248, 113, 113, 0.12);
+
+        --hero-bg: linear-gradient(135deg, #0A1221 0%, #122744 58%, #0A1221 100%);
+        --hero-glow: rgba(33, 212, 237, 0.16);
+        --hero-outline-border: rgba(204, 214, 224, 0.34);
+        --hero-outline-hover-bg: rgba(33, 212, 237, 0.10);
+
+        --cta-bg: linear-gradient(135deg, #0F263D 0%, #172642 55%, #0A1221 100%);
+        --diff-bg: linear-gradient(135deg, #172642 0%, #1A2E4F 100%);
+        --step-bg: linear-gradient(135deg, #21D4ED, #3B82F5);
+        --step-text: #081426;
+
+        --footer-bg: #060D1A;
+        --footer-text: #F7FAFC;
+        --footer-text-soft: #CBD6E0;
+        --footer-link: #94A3B8;
+
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.40);
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.50);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.60);
+    }
+}
+
+/* ==========================================================================
+   通用主题切换按钮（PC / H5 导航与对话页共用）
+   ========================================================================== */
+.theme-toggle {
+    background: var(--surface-pill);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: all var(--transition);
+    padding: 0;
+    color: var(--text-light);
+    line-height: 1;
+    flex-shrink: 0;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+    outline: none;
+}
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon,
+.theme-toggle .icon-auto { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: inline; }
+[data-theme="light"] .theme-toggle .icon-sun { display: inline; }
+:root:not([data-theme]) .theme-toggle .icon-auto { display: inline; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .theme-toggle .icon-moon { display: inline; }
+    :root:not([data-theme]) .theme-toggle .icon-auto { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+}
