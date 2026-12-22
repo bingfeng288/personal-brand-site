@@ -60,6 +60,7 @@
     --brand-gradient: linear-gradient(135deg, #0891B2 0%, #2663EB 55%, #7D3DED 100%);
 
     --success: var(--Theme-brandGreen);
+    --success-text: #047857;
     --success-light: rgba(5, 150, 105, 0.10);
     --danger: #DC2626;
     --danger-light: rgba(220, 38, 38, 0.10);
@@ -82,7 +83,7 @@
     --diff-bg: linear-gradient(135deg, #E0F2FF 0%, #DBEBFF 100%);
     --diff-text: var(--Theme-textPrimary);
     --diff-text-soft: var(--Theme-textBody);
-    --step-bg: linear-gradient(135deg, #0891B2, #2663EB);
+    --step-bg: linear-gradient(135deg, #0E7490, #2663EB);
     --step-text: #FFFFFF;
 
     --footer-bg: #0F1729;
@@ -148,6 +149,7 @@
     --brand-gradient: linear-gradient(135deg, #21D4ED 0%, #3B82F5 55%, #8C5CF5 100%);
 
     --success: var(--Theme-brandGreen);
+    --success-text: var(--Theme-brandGreen);
     --success-light: rgba(51, 212, 153, 0.12);
     --danger: #F87171;
     --danger-light: rgba(248, 113, 113, 0.12);
@@ -155,6 +157,8 @@
     --nav-bg: rgba(10, 18, 33, 0.94);
     --hero-bg: linear-gradient(135deg, #0A1221 0%, #122744 58%, #0A1221 100%);
     --hero-glow: rgba(33, 212, 237, 0.16);
+    --hero-card-bg: rgba(18, 31, 51, 0.86);
+    --hero-card-border: rgba(33, 212, 237, 0.24);
     --hero-outline-border: rgba(204, 214, 224, 0.34);
     --hero-outline-hover-bg: rgba(33, 212, 237, 0.10);
 
@@ -211,12 +215,16 @@
         --brand-gradient: linear-gradient(135deg, #21D4ED 0%, #3B82F5 55%, #8C5CF5 100%);
 
         --success: var(--Theme-brandGreen);
+        --success-text: var(--Theme-brandGreen);
         --success-light: rgba(51, 212, 153, 0.12);
         --danger: #F87171;
         --danger-light: rgba(248, 113, 113, 0.12);
 
+        --nav-bg: rgba(10, 18, 33, 0.94);
         --hero-bg: linear-gradient(135deg, #0A1221 0%, #122744 58%, #0A1221 100%);
         --hero-glow: rgba(33, 212, 237, 0.16);
+        --hero-card-bg: rgba(18, 31, 51, 0.86);
+        --hero-card-border: rgba(33, 212, 237, 0.24);
         --hero-outline-border: rgba(204, 214, 224, 0.34);
         --hero-outline-hover-bg: rgba(33, 212, 237, 0.10);
 

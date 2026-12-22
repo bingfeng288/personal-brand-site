@@ -125,6 +125,7 @@
             background: var(--accent);
             transition: width var(--transition);
         }
+        .nav-consult, .mobile-menu-panel a.nav-consult { color: var(--primary); font-weight: 600; }
         .nav-links a:hover::after,
         .nav-links a:focus-visible::after {
             width: 100%;
@@ -271,7 +272,7 @@
             align-items: center;
             gap: 8px;
             background: var(--accent-light);
-            color: var(--accent);
+            color: var(--primary);
             padding: 8px 16px;
             border-radius: var(--radius-full);
             font-size: 0.875rem;
@@ -382,9 +383,9 @@
         }
         .cert-meta {
             font-size: 0.875rem;
-            color: var(--hero-text-muted);
+            color: var(--text-muted);
         }
-        .cert-meta strong { color: var(--accent); }
+        .cert-meta strong { color: var(--primary); }
 
         /* ========== Sections ========== */
         section { padding: 96px 0; }
@@ -488,7 +489,7 @@
         }
         .service-features li::before {
             content: '✓';
-            color: var(--success);
+            color: var(--success-text);
             font-weight: 700;
             flex-shrink: 0;
         }
@@ -737,6 +738,7 @@
             font-size: 0.875rem;
             color: var(--text-muted);
         }
+        .contact-item .call-link span { color: inherit; font-size: inherit; }
 
         .contact-form {
             background: var(--card-bg);
@@ -958,7 +960,7 @@
             font-size: 0.7rem; font-weight: 700;
             background: var(--bg-alt); color: var(--text-muted);
         }
-        .ai-flow-new .ai-flow-list .mark { background: var(--success-light); color: var(--success); }
+        .ai-flow-new .ai-flow-list .mark { background: var(--success-light); color: var(--success-text); }
         .ai-flow-arrow {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             color: var(--accent); font-size: 1.75rem; font-weight: 700;
@@ -971,7 +973,7 @@
             font-size: 0.875rem; color: var(--text-light); transition: all var(--transition);
         }
         .ai-tool:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-        .ai-tool b { color: var(--accent); font-weight: 600; margin-right: 6px; }
+        .ai-tool b { color: var(--primary); font-weight: 600; margin-right: 6px; }
         .ai-cta {
             text-align: center; padding: 28px 32px; border-radius: var(--radius-lg);
             background: var(--cta-bg);
@@ -993,7 +995,7 @@
         .case-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
         .case-type {
             align-self: flex-start; font-size: 0.72rem; font-weight: 700;
-            color: var(--accent); background: var(--accent-light);
+            color: var(--primary); background: var(--accent-light);
             padding: 4px 12px; border-radius: var(--radius-full);
         }
         .case-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); line-height: 1.4; }
@@ -1005,7 +1007,7 @@
         .case-row .case-val { color: var(--text-light); }
         .case-result {
             margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
-            font-size: 0.9rem; color: var(--success); font-weight: 600;
+            font-size: 0.9rem; color: var(--success-text); font-weight: 600;
             display: flex; align-items: flex-start; gap: 8px;
         }
         .case-stats {
@@ -1058,7 +1060,7 @@
         .faq-q:hover { color: var(--accent); }
         .faq-icon {
             flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
-            background: var(--accent-light); color: var(--accent);
+            background: var(--accent-light); color: var(--primary);
             display: flex; align-items: center; justify-content: center;
             font-size: 1.1rem; font-weight: 700; transition: transform var(--transition);
         }
@@ -1260,7 +1262,7 @@
                 <li><a href="#services" data-i18n="nav_services">服务</a></li>
                 <li><a href="#credentials" data-i18n="nav_credentials">资质</a></li>
                 <li><a href="#experience" data-i18n="nav_experience">经历</a></li>
-                <li><a href="https://www.one-person-testing.top/chat.html" style="color:var(--accent);" target="_blank" rel="noopener" data-i18n="nav_consult">AI 咨询</a></li>
+                <li><a href="https://www.one-person-testing.top/chat.html" class="nav-consult" target="_blank" rel="noopener" data-i18n="nav_consult">AI 咨询</a></li>
                 <li><a href="#contact" data-i18n="nav_contact">联系</a></li>
             </ul>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -1283,7 +1285,7 @@
         <a href="#services" data-i18n="nav_services">服务</a>
         <a href="#credentials" data-i18n="nav_credentials">资质</a>
         <a href="#experience" data-i18n="nav_experience">经历</a>
-        <a href="https://www.one-person-testing.top/chat.html" style="color:var(--accent);" target="_blank" rel="noopener" data-i18n="nav_consult">AI 咨询</a>
+        <a href="https://www.one-person-testing.top/chat.html" class="nav-consult" target="_blank" rel="noopener" data-i18n="nav_consult">AI 咨询</a>
         <a href="#contact" data-i18n="nav_contact">联系</a>
         <div class="mobile-controls">
             <button class="theme-toggle" onclick="cycleTheme()" aria-label="切换主题">
