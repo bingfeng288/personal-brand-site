@@ -18,3 +18,7 @@ ima-upload/
 # macOS system files
 .DS_Store
 **/.DS_Store
+
+# Local AI proxy runtime config & logs (contains access token / tunnel URL)
+local-ai-server/config.json
+local-ai-server/*.log
