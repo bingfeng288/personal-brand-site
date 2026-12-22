@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO · GEO · 爬虫配置说明 — 柳秉含个人品牌官网</title>
+<style>
+    :root{
+        --primary:#1a365d;--primary-light:#2c5282;--accent:#c48a1f;--accent-hover:#a67516;
+        --accent-light:rgba(196,138,31,.10);--success:#16a34a;--success-light:rgba(22,163,74,.10);
+        --bg:#f5f7fa;--card:#fff;--border:#dfe6ee;--text:#1a202c;--text-light:#3d4a5c;--text-muted:#64748b;
+        --radius:14px;--shadow:0 4px 20px rgba(26,54,93,.07);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         color:var(--text);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+    /* header */
+    header{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+    header::after{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;
+        background:radial-gradient(circle,rgba(196,138,31,.25),transparent 70%)}
+    header .wrap{position:relative;z-index:1}
+    .kicker{display:inline-block;background:rgba(196,138,31,.2);border:1px solid rgba(196,138,31,.5);
+        color:#f0c96b;padding:5px 14px;border-radius:100px;font-size:.78rem;font-weight:700;letter-spacing:.05em;margin-bottom:18px}
+    header h1{font-size:2.15rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+    header h1 span{color:#f0c96b}
+    header p{font-size:1.05rem;color:#dbe7f5;max-width:680px}
+    .url-box{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgba(255,255,255,.12);
+        border:1px solid rgba(255,255,255,.2);padding:9px 16px;border-radius:8px;font-size:.92rem;color:#fff}
+    .url-box b{color:#f0c96b}
+
+    /* sections */
+    section{padding:38px 0}
+    .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .sec-num{width:34px;height:34px;border-radius:9px;background:var(--primary);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0}
+    .sec-head h2{font-size:1.45rem;font-weight:800;color:var(--primary)}
+    .sec-head .en{font-size:.8rem;color:var(--text-muted);font-weight:500;margin-left:2px}
+
+    .lead{color:var(--text-light);margin-bottom:20px;font-size:.98rem}
+    .lead b{color:var(--primary)}
+
+    /* 3-layer cards */
+    .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .layer{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+        padding:24px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .layer::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+    .layer .ico{font-size:1.6rem;margin-bottom:10px}
+    .layer h3{font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:4px}
+    .layer .sub{font-size:.75rem;color:var(--accent);font-weight:700;letter-spacing:.03em;margin-bottom:12px}
+    .layer p{font-size:.88rem;color:var(--text-light)}
+
+    /* generic list */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+        padding:26px 28px;box-shadow:var(--shadow)}
+    ul.clean{list-style:none;display:flex;flex-direction:column;gap:12px}
+    ul.clean li{display:flex;gap:12px;font-size:.93rem;color:var(--text-light);line-height:1.65}
+    ul.clean li::before{content:'▸';color:var(--accent);font-weight:800;flex-shrink:0}
+    ul.clean li b{color:var(--primary)}
+    .tag{display:inline-block;background:var(--accent-light);color:var(--accent-hover);font-size:.72rem;
+        font-weight:700;padding:2px 9px;border-radius:100px;margin:0 3px;white-space:nowrap}
+
+    /* file table */
+    table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card);
+        border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    th{background:var(--primary);color:#fff;text-align:left;padding:13px 16px;font-weight:700;font-size:.85rem}
+    td{padding:13px 16px;border-top:1px solid var(--border);color:var(--text-light);vertical-align:top}
+    td:first-child{font-weight:700;color:var(--primary);white-space:nowrap}
+    code{background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:1px 7px;
+        font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.82rem;color:var(--accent-hover)}
+
+    /* verify grid */
+    .verify{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .v-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);
+        border-radius:10px;padding:14px 16px;font-size:.9rem}
+    .v-check{width:24px;height:24px;border-radius:50%;background:var(--success-light);color:var(--success);
+        display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+    .v-item b{color:var(--primary)}
+
+    /* note */
+    .note{background:linear-gradient(135deg,rgba(196,138,31,.10),rgba(196,138,31,.04));
+        border:1px solid rgba(196,138,31,.3);border-radius:var(--radius);padding:22px 26px;margin-top:22px}
+    .note h4{color:var(--accent-hover);font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .note p,.note li{font-size:.88rem;color:var(--text-light)}
+    .note ol{margin-left:18px;display:flex;flex-direction:column;gap:6px}
+
+    /* flow diagram */
+    .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0 4px}
+    .flow-node{flex:1;min-width:150px;background:var(--card);border:1px solid var(--border);
+        border-radius:10px;padding:16px;text-align:center}
+    .flow-node .fn-ico{font-size:1.3rem;margin-bottom:6px}
+    .flow-node b{display:block;color:var(--primary);font-size:.9rem;margin-bottom:4px}
+    .flow-node span{font-size:.75rem;color:var(--text-muted)}
+    .flow-arrow{display:flex;align-items:center;color:var(--accent);font-size:1.3rem;font-weight:800;padding:0 6px}
+
+    footer{background:var(--primary);color:#cbd5e1;text-align:center;padding:26px 0;font-size:.82rem;margin-top:20px}
+    footer b{color:#f0c96b}
+
+    @media(max-width:720px){
+        header h1{font-size:1.6rem}
+        .layers,.verify{grid-template-columns:1fr}
+        .flow-node{min-width:100%}
+        .flow-arrow{transform:rotate(90deg);padding:4px 0;margin:0 auto}
+        table{font-size:.8rem}
+    }
+    @media print{
+        body{background:#fff}
+        header{background:var(--primary)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        section{page-break-inside:avoid}
+        .layer,.card,table,.v-item{box-shadow:none}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <span class="kicker">网站基础设施 · 交付说明</span>
+        <h1>SEO · GEO · <span>爬虫</span> 配置说明</h1>
+        <p>让网站既能被搜索引擎正确收录，也能被 AI 大模型准确理解与引用。三层体系一次配齐，已全部上线生效。</p>
+        <div class="url-box"><span>🌐</span><span>正式域名：<b>https://www.one-person-testing.top/</b></span></div>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <!-- 概览 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">◎</div><h2>整体思路 <span class="en">/ Overview</span></h2></div>
+        <p class="lead">三件事分工明确：<b>爬虫</b>决定"能不能被抓到"，<b>SEO</b>决定"在传统搜索里排得好不好、展示得全不全"，<b>GEO</b>决定"AI 回答问题时会不会引用你"。三者叠加，覆盖从百度/Google 到 ChatGPT/豆包的全部发现入口。</p>
+        <div class="flow">
+            <div class="flow-node"><div class="fn-ico">🕷️</div><b>爬虫可抓取</b><span>robots.txt + sitemap</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node"><div class="fn-ico">🔍</div><b>搜索可理解</b><span>meta + JSON-LD</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node"><div class="fn-ico">🤖</div><b>AI 可引用</b><span>llms.txt + FAQ</span></div>
+        </div>
+    </section>
+
+    <!-- 三层 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">1</div><h2>三层做了什么 <span class="en">/ What was done</span></h2></div>
+        <div class="layers">
+            <div class="layer">
+                <div class="ico">🕷️</div>
+                <div class="sub">CRAWL · 爬虫</div>
+                <h3>主动放行</h3>
+                <p>robots.txt 明确允许 6 家搜索引擎 + 15 个 AI 爬虫抓取，并指向站点地图。没有 robots.txt 的站点，AI 爬虫可能默认不抓。</p>
+            </div>
+            <div class="layer">
+                <div class="ico">🔍</div>
+                <div class="sub">SEO · 搜索引擎优化</div>
+                <h3>结构化标记</h3>
+                <p>补全 canonical、OG、Twitter Card、多语言 hreflang；用 JSON-LD 告诉搜索引擎"我是谁、提供什么服务、常见问答是什么"。</p>
+            </div>
+            <div class="layer">
+                <div class="ico">🤖</div>
+                <div class="sub">GEO · 生成式引擎优化</div>
+                <h3>给 AI 读的说明书</h3>
+                <p>llms.txt 把身份、资质、服务、项目、FAQ 写成纯文本事实，AI 检索时能直接取用，提升被引用概率与准确性。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 爬虫细节 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">A</div><h2>爬虫层 <span class="en">/ Crawlers</span></h2></div>
+        <div class="card">
+            <ul class="clean">
+                <li><span><b>robots.txt</b> — 全站开放 <code>Allow: /</code>，仅屏蔽提交成功页 <code>/thanks.html</code>（避免垃圾收录）。</span></li>
+                <li><span><b>搜索引擎</b>：Googlebot、Bingbot、Baiduspider、Sogou、360Spider、YisouSpider <span class="tag">6 家</span></span></li>
+                <li><span><b>AI 爬虫</b>：GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Google-Extended、Bytespider、Applebot、CCBot、meta-externalagent 等 <span class="tag">15+ 个</span></span></li>
+                <li><span><b>sitemap.xml</b> — 收录首页（权重 1.0）与 AI 咨询页（权重 0.8），标注中英双语 hreflang，并写明最后更新时间。</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SEO 细节 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">B</div><h2>SEO 层 <span class="en">/ Search engines</span></h2></div>
+        <div class="card">
+            <ul class="clean">
+                <li><span><b>canonical 权威网址</b> — 统一指向主域名，避免重复内容分散权重。</span></li>
+                <li><span><b>社交分享卡片</b> — Open Graph + Twitter Card，转发到微信/微博/X 时带标题、描述和图片。</span></li>
+                <li><span><b>多语言标记</b> — hreflang 标注中文/英文版本，搜索引擎向不同用户展示对应语言。</span></li>
+                <li><span><b>关键词与作者</b> — keywords 覆盖"软件评测师/测试报告/政务验收/无障碍测试"等核心词。</span></li>
+                <li><span><b>JSON-LD 结构化数据</b> — 7 类节点：</span></li>
+            </ul>
+            <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:7px">
+                <span class="tag">Person 人物</span><span class="tag">WebSite 网站</span>
+                <span class="tag">Service ×3 服务</span><span class="tag">FAQPage 问答 ×5</span>
+                <span class="tag">BreadcrumbList 面包屑</span>
+            </div>
+            <p style="margin-top:14px;font-size:.85rem;color:var(--text-muted)">其中 Person 节点包含资质（软件评测师证书 + 颁发机构）、联系方式、GitHub，FAQPage 包含 5 条常见问答——这些正是搜索结果富摘要和 AI 引用的高价值素材。</p>
+        </div>
+    </section>
+
+    <!-- GEO 细节 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">C</div><h2>GEO 层 <span class="en">/ AI engines</span></h2></div>
+        <div class="card">
+            <ul class="clean">
+                <li><span><b>llms.txt</b> — 放置在站点根目录的纯文本文件，是面向大模型的"站点名片"。7 个章节：核心事实 / 服务 / 差异化优势 / 代表项目 / FAQ / 链接 / 可选资源。</span></li>
+                <li><span><b>事实化表达</b> — 用短句、明确数字和结构化条目描述"我是谁、能做什么、有什么资质、怎么联系"，而非营销修辞，便于 AI 精确抽取。</span></li>
+                <li><span><b>FAQ 结构化</b> — 问答以标准 Q&amp;A 形式同时出现在页面 JSON-LD 和 llms.txt 中，AI 被问到相关问题时可直接引用原文。</span></li>
+                <li><span><b>爬虫放行配合</b> — robots.txt 明确允许 GPTBot / ClaudeBot / PerplexityBot 等，让 AI 能实际读到这些内容。</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 文件清单 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">≡</div><h2>文件清单 <span class="en">/ Files</span></h2></div>
+        <table>
+            <thead><tr><th style="width:24%">文件</th><th>作用</th><th style="width:16%">状态</th></tr></thead>
+            <tbody>
+                <tr><td><code>robots.txt</code></td><td>爬虫准入规则 + 站点地图入口</td><td>✅ 线上生效</td></tr>
+                <tr><td><code>sitemap.xml</code></td><td>页面清单、权重、双语标记、更新时间</td><td>✅ 线上生效</td></tr>
+                <tr><td><code>llms.txt</code></td><td>面向大模型的站点事实摘要</td><td>✅ 线上生效</td></tr>
+                <tr><td><code>index.html</code></td><td>SEO meta + 7 类 JSON-LD 结构化数据</td><td>✅ 已部署</td></tr>
+                <tr><td><code>chat.html</code></td><td>AI 咨询页 canonical + OG + Twitter</td><td>✅ 已部署</td></tr>
+                <tr><td><code>thanks.html</code></td><td>提交成功页设 noindex，不参与收录</td><td>✅ 已部署</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 验证 -->
+    <section>
+        <div class="sec-head"><div class="sec-num">✓</div><h2>验证结果 <span class="en">/ Verified</span></h2></div>
+        <div class="verify">
+            <div class="v-item"><span class="v-check">✓</span><span><b>sitemap XML</b> 格式合法，2 个 URL</span></div>
+            <div class="v-item"><span class="v-check">✓</span><span><b>JSON-LD</b> 可解析，7 类节点 / 5 条 FAQ</span></div>
+            <div class="v-item"><span class="v-check">✓</span><span><b>meta 标签</b> canonical / OG / hreflang 齐全</span></div>
+            <div class="v-item"><span class="v-check">✓</span><span><b>浏览器渲染</b> 11 个板块正常、零报错</span></div>
+            <div class="v-item"><span class="v-check">✓</span><span><b>线上文件</b> robots / sitemap / llms 均 HTTP 200</span></div>
+            <div class="v-item"><span class="v-check">✓</span><span><b>Git 同步</b> 本地与远程完全一致</span></div>
+        </div>
+        <div class="note">
+            <h4>⚠️ 维护提示：更换域名时</h4>
+            <p>当前所有配置绑定正式域名 <b>www.one-person-testing.top</b>。若改用 <code>xjagent.cn</code> 等新域名，需同步替换以下位置，否则 canonical 与爬虫规则会指向旧站：</p>
+            <ol>
+                <li><code>robots.txt</code> 中的 Sitemap 地址</li>
+                <li><code>sitemap.xml</code> 中的全部 URL 与 hreflang</li>
+                <li><code>llms.txt</code> 中的官网链接与资源链接</li>
+                <li><code>index.html</code> / <code>chat.html</code> / <code>thanks.html</code> 中的 canonical、OG、Twitter 链接</li>
+            </ol>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap">柳秉含 · 软件评测师 ｜ 配置说明生成于 2026-12-22 ｜ <b>AI 加速测试交付 · 一人成军</b></div>
+</footer>
+
+</body>
+</html>
