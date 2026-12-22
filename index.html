@@ -1071,6 +1071,198 @@
             .hero h1, .hero-subtitle { color: black; }
             section { padding: 32px 0; }
         }
+
+        /* ========== AI Power ========== */
+        .ai-section { background: var(--card-bg); position: relative; overflow: hidden; }
+        .ai-section::before {
+            content: ''; position: absolute; top: -120px; right: -120px;
+            width: 340px; height: 340px; border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-light), transparent 70%);
+            pointer-events: none;
+        }
+        .ai-flow {
+            display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px;
+            align-items: stretch; max-width: 980px; margin: 0 auto 48px;
+        }
+        .ai-flow-col {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 32px 28px;
+        }
+        .ai-flow-col.ai-flow-new { border-color: var(--accent); box-shadow: var(--shadow); }
+        .ai-flow-head {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+        }
+        .ai-flow-icon {
+            width: 44px; height: 44px; border-radius: var(--radius);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; background: var(--bg-alt); flex-shrink: 0;
+        }
+        .ai-flow-new .ai-flow-icon {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: #fff;
+        }
+        .ai-flow-head h3 { font-size: 1.125rem; font-weight: 700; color: var(--primary); margin: 0; }
+        .ai-flow-head span { font-size: 0.75rem; color: var(--text-muted); display: block; }
+        .ai-flow-list { list-style: none; }
+        .ai-flow-list li {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 0; font-size: 0.9375rem; color: var(--text-light);
+            border-bottom: 1px dashed var(--border);
+        }
+        .ai-flow-list li:last-child { border-bottom: none; }
+        .ai-flow-list .mark {
+            width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 700;
+            background: var(--bg-alt); color: var(--text-muted);
+        }
+        .ai-flow-new .ai-flow-list .mark { background: var(--success-light); color: var(--success); }
+        .ai-flow-arrow {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--accent); font-size: 1.75rem; font-weight: 700;
+        }
+        .ai-flow-arrow span { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; white-space: nowrap; }
+        .ai-toolchain { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+        .ai-tool {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-full); padding: 8px 18px;
+            font-size: 0.875rem; color: var(--text-light); transition: all var(--transition);
+        }
+        .ai-tool:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .ai-tool b { color: var(--accent); font-weight: 600; margin-right: 6px; }
+        .ai-cta {
+            text-align: center; padding: 28px 32px; border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; max-width: 720px; margin: 0 auto;
+        }
+        .ai-cta p { margin-bottom: 18px; font-size: 1.05rem; }
+        .ai-cta .btn-outline { border-color: rgba(255,255,255,0.6); color: #fff; }
+        .ai-cta .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+
+        /* ========== Cases ========== */
+        .cases { background: var(--card-bg); }
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .case-card {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 32px 28px;
+            display: flex; flex-direction: column; gap: 16px;
+            transition: all var(--transition-slow);
+        }
+        .case-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+        .case-type {
+            align-self: flex-start; font-size: 0.72rem; font-weight: 700;
+            color: var(--accent); background: var(--accent-light);
+            padding: 4px 12px; border-radius: var(--radius-full);
+        }
+        .case-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); line-height: 1.4; }
+        .case-row { display: flex; gap: 10px; font-size: 0.9rem; line-height: 1.6; }
+        .case-row .case-key {
+            flex-shrink: 0; font-weight: 700; color: var(--text);
+            background: var(--bg-alt); border-radius: 6px; padding: 2px 8px; height: fit-content;
+        }
+        .case-row .case-val { color: var(--text-light); }
+        .case-result {
+            margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+            font-size: 0.9rem; color: var(--success); font-weight: 600;
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .case-stats {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+            max-width: 900px; margin: 48px auto 0; text-align: center;
+        }
+        .case-stat-num { font-size: 2.25rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+        .case-stat-label { font-size: 0.875rem; color: var(--text-light); margin-top: 4px; }
+
+        /* ========== Process ========== */
+        .process { background: var(--bg); }
+        .process-steps {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+            position: relative; max-width: 1100px; margin: 0 auto;
+        }
+        .process-step {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 32px 24px; text-align: center;
+            position: relative; transition: all var(--transition-slow);
+        }
+        .process-step:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--accent); }
+        .process-step::after {
+            content: ''; position: absolute; top: 44px; right: -14px; width: 12px; height: 2px;
+            background: var(--accent); opacity: 0.5;
+        }
+        .process-step:last-child::after { display: none; }
+        .step-num {
+            width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; font-size: 1.25rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .process-step h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .process-step p { font-size: 0.875rem; color: var(--text-light); line-height: 1.6; }
+
+        /* ========== FAQ ========== */
+        .faq { background: var(--card-bg); }
+        .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden; transition: border-color var(--transition);
+        }
+        .faq-item.open { border-color: var(--accent); }
+        .faq-q {
+            width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+            padding: 20px 24px; font-size: 1rem; font-weight: 600; color: var(--primary);
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            font-family: inherit; line-height: 1.5;
+        }
+        .faq-q:hover { color: var(--accent); }
+        .faq-icon {
+            flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+            background: var(--accent-light); color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; font-weight: 700; transition: transform var(--transition);
+        }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-a {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .faq-item.open .faq-a { max-height: 400px; }
+        .faq-a-inner {
+            padding: 0 24px 20px; font-size: 0.9375rem; color: var(--text-light); line-height: 1.7;
+        }
+
+        /* ========== Reveal animation ========== */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+        .reveal.delay-1 { transition-delay: 0.1s; }
+        .reveal.delay-2 { transition-delay: 0.2s; }
+        .reveal.delay-3 { transition-delay: 0.3s; }
+
+        /* ========== Scroll progress ========== */
+        #scrollProgress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0;
+            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+            z-index: 1001; transition: width 0.1s ease;
+        }
+
+        /* ========== Responsive additions ========== */
+        @media (max-width: 900px) {
+            .ai-flow { grid-template-columns: 1fr; }
+            .ai-flow-arrow { flex-direction: row; gap: 8px; padding: 4px 0; }
+            .ai-flow-arrow span { margin-top: 0; }
+            .process-step::after { display: none; }
+        }
+        @media (max-width: 768px) {
+            .cases-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+            .case-stats { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+        }
+        @media (max-width: 480px) {
+            .process-steps { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
     </style>
 </head>
 <body>
@@ -1310,6 +1502,57 @@
             </div>
         </section>
 
+        <!-- ========== AI Power ========== -->
+        <section class="ai-section" id="ai" aria-labelledby="ai-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="tag_ai">AI 加速</span>
+                    <h2 id="ai-title" data-i18n="ai_title">AI 不是噱头，是实实在在的交付效率</h2>
+                    <p data-i18n="ai_desc">把 AI 工具链嵌进测试全流程，一个人就能完成过去一个团队的工作量——这是「一人成军」能落地的根本原因。</p>
+                </div>
+                <div class="ai-flow reveal">
+                    <div class="ai-flow-col">
+                        <div class="ai-flow-head">
+                            <div class="ai-flow-icon" aria-hidden="true">👥</div>
+                            <div><h3 data-i18n="ai_trad_h">传统团队模式</h3><span data-i18n="ai_trad_sub">多人协作 · 沟通成本高</span></div>
+                        </div>
+                        <ul class="ai-flow-list">
+                            <li><span class="mark">✕</span><span data-i18n="ai_trad1">产品、开发、测试、运维多方对接</span></li>
+                            <li><span class="mark">✕</span><span data-i18n="ai_trad2">用例逐条手工编写，耗时且易遗漏</span></li>
+                            <li><span class="mark">✕</span><span data-i18n="ai_trad3">报告拼凑，反复修改才过审</span></li>
+                            <li><span class="mark">✕</span><span data-i18n="ai_trad4">信息传递层层衰减，交付周期长</span></li>
+                        </ul>
+                    </div>
+                    <div class="ai-flow-arrow" aria-hidden="true">→<span data-i18n="ai_arrow">AI 重构</span></div>
+                    <div class="ai-flow-col ai-flow-new">
+                        <div class="ai-flow-head">
+                            <div class="ai-flow-icon" aria-hidden="true">🤖</div>
+                            <div><h3 data-i18n="ai_new_h">AI 加速模式</h3><span data-i18n="ai_new_sub">一人全栈 · 持证交付</span></div>
+                        </div>
+                        <ul class="ai-flow-list">
+                            <li><span class="mark">✓</span><span data-i18n="ai_new1">一人贯通需求到交付，零协调损耗</span></li>
+                            <li><span class="mark">✓</span><span data-i18n="ai_new2">AI 辅助生成用例，人工校验把关</span></li>
+                            <li><span class="mark">✓</span><span data-i18n="ai_new3">报告结构化生成，一次到位</span></li>
+                            <li><span class="mark">✓</span><span data-i18n="ai_new4">7×24 小时 AI 待命，快速响应</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ai-toolchain reveal delay-1" role="list">
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool1">需求智能解析</span></span>
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool2">测试用例生成</span></span>
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool3">自动化脚本</span></span>
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool4">测试报告撰写</span></span>
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool5">缺陷分析与归因</span></span>
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool6">知识库问答</span></span>
+                    <span class="ai-tool" role="listitem"><b>◆</b><span data-i18n="tool7">LLM 效果评测</span></span>
+                </div>
+                <div class="ai-cta reveal delay-2">
+                    <p data-i18n="ai_cta_desc">想看看 AI 如何加速你的项目？直接和我的 AI 分身聊聊。</p>
+                    <a href="https://mars-ai-chat-ykcfxzbb.edgeone.run/chat.html" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="ai_cta_btn">🤖 开始 AI 咨询</a>
+                </div>
+            </div>
+        </section>
+
         <section class="timeline" id="experience" aria-labelledby="exp-title">
             <div class="container">
                 <div class="section-header">
@@ -1357,6 +1600,112 @@
                             <div class="timeline-title" data-i18n="tl5_title">测试交付服务 · 独立交付</div>
                             <div class="timeline-desc" data-i18n="tl5_desc">基于 7 年经验 + 国家认证 + AI 工具链，为政务项目团队和中小企业提供 AI 加速的测试交付服务——从验收报告到基建搭建，一人全栈交付。</div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Cases ========== -->
+        <section class="cases" id="cases" aria-labelledby="cases-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="tag_cases">项目成果</span>
+                    <h2 id="cases-title" data-i18n="cases_title">交付过的项目，看得见的成果</h2>
+                    <p data-i18n="cases_desc">以下为代表性项目经历（部分信息脱敏），覆盖政务数字化与中小企业信息化场景。</p>
+                </div>
+                <div class="cases-grid">
+                    <div class="case-card reveal">
+                        <span class="case-type" data-i18n="case1_type">政务数字化</span>
+                        <h3 data-i18n="case1_title">新疆数字政务平台测试</h3>
+                        <div class="case-row"><span class="case-key" data-i18n="case_key_scope">范围</span><span class="case-val" data-i18n="case1_scope">功能、性能、安全测试与测试报告编写</span></div>
+                        <div class="case-row"><span class="case-key" data-i18n="case_key_role">角色</span><span class="case-val" data-i18n="case1_role">独立承担全栈测试与交付</span></div>
+                        <div class="case-result"><span aria-hidden="true">▸</span><span data-i18n="case1_result">产出完整测试报告，支撑项目验收</span></div>
+                    </div>
+                    <div class="case-card reveal delay-1">
+                        <span class="case-type" data-i18n="case2_type">流程自动化</span>
+                        <h3 data-i18n="case2_title">报销审批系统回归自动化</h3>
+                        <div class="case-row"><span class="case-key" data-i18n="case_key_scope">范围</span><span class="case-val" data-i18n="case2_scope">Python + Robot Framework UI 自动化框架</span></div>
+                        <div class="case-row"><span class="case-key" data-i18n="case_key_role">角色</span><span class="case-val" data-i18n="case2_role">从零搭建并维护自动化用例</span></div>
+                        <div class="case-result"><span aria-hidden="true">▸</span><span data-i18n="case2_result">回归自动化，大幅减少人工审核时间</span></div>
+                    </div>
+                    <div class="case-card reveal delay-2">
+                        <span class="case-type" data-i18n="case3_type">测试基建</span>
+                        <h3 data-i18n="case3_title">从零搭建测试基础设施</h3>
+                        <div class="case-row"><span class="case-key" data-i18n="case_key_scope">范围</span><span class="case-val" data-i18n="case3_scope">禅道 → Jira → Coding，Jenkins CI/CD 四环境</span></div>
+                        <div class="case-row"><span class="case-key" data-i18n="case_key_role">角色</span><span class="case-val" data-i18n="case3_role">团队唯一测试，独立完成选型与落地</span></div>
+                        <div class="case-result"><span aria-hidden="true">▸</span><span data-i18n="case3_result">一次投入长期受益，实现自动部署</span></div>
+                    </div>
+                </div>
+                <div class="case-stats reveal delay-1">
+                    <div><div class="case-stat-num">7<span data-i18n="stat_suffix_year">年</span></div><div class="case-stat-label" data-i18n="case_stat1">测试实战经验</div></div>
+                    <div><div class="case-stat-num">3</div><div class="case-stat-label" data-i18n="case_stat2">次从零搭建基建</div></div>
+                    <div><div class="case-stat-num">8+</div><div class="case-stat-label" data-i18n="case_stat3">类项目场景覆盖</div></div>
+                    <div><div class="case-stat-num">1</div><div class="case-stat-label" data-i18n="case_stat4">人全栈交付</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Process ========== -->
+        <section class="process" id="process" aria-labelledby="process-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="tag_process">合作流程</span>
+                    <h2 id="process-title" data-i18n="process_title">四步，把测试交付交给我</h2>
+                    <p data-i18n="process_desc">流程透明、交付明确，你只需要描述需求，其余的我来搞定。</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step reveal">
+                        <div class="step-num">1</div>
+                        <h3 data-i18n="step1_h">需求沟通</h3>
+                        <p data-i18n="step1_p">描述项目类型、验收时间与当前测试状况，我快速评估。</p>
+                    </div>
+                    <div class="process-step reveal delay-1">
+                        <div class="step-num">2</div>
+                        <h3 data-i18n="step2_h">方案确认</h3>
+                        <p data-i18n="step2_p">明确测试范围、交付物、周期与报价，双方对齐后再开工。</p>
+                    </div>
+                    <div class="process-step reveal delay-2">
+                        <div class="step-num">3</div>
+                        <h3 data-i18n="step3_h">测试执行</h3>
+                        <p data-i18n="step3_p">AI 加速执行，持证专业把关，过程可随时同步进度。</p>
+                    </div>
+                    <div class="process-step reveal delay-3">
+                        <div class="step-num">4</div>
+                        <h3 data-i18n="step4_h">报告交付</h3>
+                        <p data-i18n="step4_p">交付测试报告与签字背书，提供验收答疑支持。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FAQ ========== -->
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag" data-i18n="tag_faq">常见问题</span>
+                    <h2 id="faq-title" data-i18n="faq_title">你可能想问的</h2>
+                    <p data-i18n="faq_desc">还有其他疑问？直接联系我，24 小时内回复。</p>
+                </div>
+                <div class="faq-list reveal">
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq1_q">测试报告一般多久能交付？</span><span class="faq-icon" aria-hidden="true">+</span></button>
+                        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq1_a">取决于项目范围和测试类型。沟通需求后我会给出明确的交付周期，紧急项目可优先处理，AI 工具链能显著压缩编写与整理时间。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq2_q">支持远程交付吗？</span><span class="faq-icon" aria-hidden="true">+</span></button>
+                        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq2_a">完全支持。异地项目通过远程方式交付，沟通与进度同步线上完成；深圳地区也可预约面谈。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq3_q">测试报告有资质背书吗？</span><span class="faq-icon" aria-hidden="true">+</span></button>
+                        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq3_a">有。我持有软件评测师国家职业资格证书，报告可持证签字，满足政务项目投标与验收的制度性要求。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq4_q">信息无障碍测试依据什么标准？</span><span class="faq-icon" aria-hidden="true">+</span></button>
+                        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq4_a">采用 WCAG 国际标准与国内信息无障碍标准双对标，涵盖屏幕阅读器兼容性、键盘全流程操作等，并结合整改建议与复测。</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq5_q">费用是怎么计算的？</span><span class="faq-icon" aria-hidden="true">+</span></button>
+                        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq5_a">按项目范围、测试类型与交付周期综合报价，先沟通需求再给出明确方案。一人交付没有中间环节，性价比更高。</div></div>
                     </div>
                 </div>
             </div>
@@ -1604,6 +1953,48 @@
                 form_copy_wechat: "📋 复制微信号，直接联系",
                 form_hint: "点击发送邮件将打开邮箱客户端，24 小时内回复",
                 footer_name: "柳秉含", footer_role: "软件评测师 · 测试交付专家",
+                tag_ai: "AI 加速", ai_title: "AI 不是噱头，是实实在在的交付效率",
+                ai_desc: "把 AI 工具链嵌进测试全流程，一个人就能完成过去一个团队的工作量——这是「一人成军」能落地的根本原因。",
+                ai_trad_h: "传统团队模式", ai_trad_sub: "多人协作 · 沟通成本高",
+                ai_trad1: "产品、开发、测试、运维多方对接", ai_trad2: "用例逐条手工编写，耗时且易遗漏",
+                ai_trad3: "报告拼凑，反复修改才过审", ai_trad4: "信息传递层层衰减，交付周期长",
+                ai_arrow: "AI 重构", ai_new_h: "AI 加速模式", ai_new_sub: "一人全栈 · 持证交付",
+                ai_new1: "一人贯通需求到交付，零协调损耗", ai_new2: "AI 辅助生成用例，人工校验把关",
+                ai_new3: "报告结构化生成，一次到位", ai_new4: "7×24 小时 AI 待命，快速响应",
+                tool1: "需求智能解析", tool2: "测试用例生成", tool3: "自动化脚本",
+                tool4: "测试报告撰写", tool5: "缺陷分析与归因", tool6: "知识库问答", tool7: "LLM 效果评测",
+                ai_cta_desc: "想看看 AI 如何加速你的项目？直接和我的 AI 分身聊聊。", ai_cta_btn: "🤖 开始 AI 咨询",
+                tag_cases: "项目成果", cases_title: "交付过的项目，看得见的成果",
+                cases_desc: "以下为代表性项目经历（部分信息脱敏），覆盖政务数字化与中小企业信息化场景。",
+                case_key_scope: "范围", case_key_role: "角色",
+                case1_type: "政务数字化", case1_title: "新疆数字政务平台测试",
+                case1_scope: "功能、性能、安全测试与测试报告编写", case1_role: "独立承担全栈测试与交付",
+                case1_result: "产出完整测试报告，支撑项目验收",
+                case2_type: "流程自动化", case2_title: "报销审批系统回归自动化",
+                case2_scope: "Python + Robot Framework UI 自动化框架", case2_role: "从零搭建并维护自动化用例",
+                case2_result: "回归自动化，大幅减少人工审核时间",
+                case3_type: "测试基建", case3_title: "从零搭建测试基础设施",
+                case3_scope: "禅道 → Jira → Coding，Jenkins CI/CD 四环境", case3_role: "团队唯一测试，独立完成选型与落地",
+                case3_result: "一次投入长期受益，实现自动部署",
+                stat_suffix_year: "年", case_stat1: "测试实战经验", case_stat2: "次从零搭建基建",
+                case_stat3: "类项目场景覆盖", case_stat4: "人全栈交付",
+                tag_process: "合作流程", process_title: "四步，把测试交付交给我",
+                process_desc: "流程透明、交付明确，你只需要描述需求，其余的我来搞定。",
+                step1_h: "需求沟通", step1_p: "描述项目类型、验收时间与当前测试状况，我快速评估。",
+                step2_h: "方案确认", step2_p: "明确测试范围、交付物、周期与报价，双方对齐后再开工。",
+                step3_h: "测试执行", step3_p: "AI 加速执行，持证专业把关，过程可随时同步进度。",
+                step4_h: "报告交付", step4_p: "交付测试报告与签字背书，提供验收答疑支持。",
+                tag_faq: "常见问题", faq_title: "你可能想问的", faq_desc: "还有其他疑问？直接联系我，24 小时内回复。",
+                faq1_q: "测试报告一般多久能交付？",
+                faq1_a: "取决于项目范围和测试类型。沟通需求后我会给出明确的交付周期，紧急项目可优先处理，AI 工具链能显著压缩编写与整理时间。",
+                faq2_q: "支持远程交付吗？",
+                faq2_a: "完全支持。异地项目通过远程方式交付，沟通与进度同步线上完成；深圳地区也可预约面谈。",
+                faq3_q: "测试报告有资质背书吗？",
+                faq3_a: "有。我持有软件评测师国家职业资格证书，报告可持证签字，满足政务项目投标与验收的制度性要求。",
+                faq4_q: "信息无障碍测试依据什么标准？",
+                faq4_a: "采用 WCAG 国际标准与国内信息无障碍标准双对标，涵盖屏幕阅读器兼容性、键盘全流程操作等，并结合整改建议与复测。",
+                faq5_q: "费用是怎么计算的？",
+                faq5_a: "按项目范围、测试类型与交付周期综合报价，先沟通需求再给出明确方案。一人交付没有中间环节，性价比更高。",
                 footer_cert: "计算机技术与软件专业技术资格（中级）· 软件评测师 · 人社部 + 工信部认证"
             },
             en: {
@@ -1698,6 +2089,48 @@
                 form_copy_wechat: "📋 Copy WeChat ID",
                 form_hint: "Click send to open email client, reply within 24 hours",
                 footer_name: "Binghan Liu", footer_role: "Software Evaluator · Testing Delivery Expert",
+                tag_ai: "AI ACCELERATION", ai_title: "AI Isn't a Gimmick — It's Real Delivery Efficiency",
+                ai_desc: "Embedding AI tools into the entire testing workflow, one person can do what used to take a whole team — this is why 'solo delivery' actually works.",
+                ai_trad_h: "Traditional Team Model", ai_trad_sub: "Multi-person coordination · High communication cost",
+                ai_trad1: "PM, dev, QA, ops — many parties to coordinate", ai_trad2: "Test cases written manually, slow and error-prone",
+                ai_trad3: "Reports pieced together, revised repeatedly before approval", ai_trad4: "Information lost at every handoff, long delivery cycles",
+                ai_arrow: "AI REBUILD", ai_new_h: "AI-Accelerated Model", ai_new_sub: "Full-stack solo · Certified delivery",
+                ai_new1: "One person from requirements to delivery, zero coordination loss", ai_new2: "AI-assisted case generation, human verification",
+                ai_new3: "Structured report generation, right the first time", ai_new4: "7×24 AI on standby, fast response",
+                tool1: "Smart requirement parsing", tool2: "Test case generation", tool3: "Automation scripts",
+                tool4: "Test report writing", tool5: "Defect analysis & triage", tool6: "Knowledge base Q&A", tool7: "LLM evaluation",
+                ai_cta_desc: "Curious how AI can accelerate your project? Chat with my AI twin directly.", ai_cta_btn: "🤖 Start AI Consult",
+                tag_cases: "PROJECT RESULTS", cases_title: "Projects Delivered, Results You Can See",
+                cases_desc: "Representative project experience below (some details anonymized), covering government digitization and SME informatization.",
+                case_key_scope: "Scope", case_key_role: "Role",
+                case1_type: "Government", case1_title: "Xinjiang Digital Government Platform Testing",
+                case1_scope: "Functional, performance, security testing & report writing", case1_role: "Independently handled full-stack testing & delivery",
+                case1_result: "Produced complete test report supporting project acceptance",
+                case2_type: "Automation", case2_title: "Expense Approval System Regression Automation",
+                case2_scope: "Python + Robot Framework UI automation framework", case2_role: "Built and maintained automation cases from scratch",
+                case2_result: "Automated regression, greatly reducing manual review time",
+                case3_type: "QA Infrastructure", case3_title: "Built QA Infrastructure From Zero",
+                case3_scope: "Zentao → Jira → Coding, Jenkins CI/CD 4 environments", case3_role: "Only tester on team, independently selected & deployed",
+                case3_result: "Invest once, benefit long-term, with auto-deployment",
+                stat_suffix_year: " yrs", case_stat1: "Years of testing experience", case_stat2: "QA infra built from zero",
+                case_stat3: "Project scenario types covered", case_stat4: "Person full-stack delivery",
+                tag_process: "HOW WE WORK", process_title: "Four Steps, Hand Testing to Me",
+                process_desc: "Transparent process, clear deliverables — you just describe the need, I handle the rest.",
+                step1_h: "Requirements", step1_p: "Describe project type, acceptance timeline and current testing status — I assess quickly.",
+                step2_h: "Proposal", step2_p: "Agree on scope, deliverables, timeline and price before work begins.",
+                step3_h: "Execution", step3_p: "AI-accelerated execution with certified expert oversight, progress shared anytime.",
+                step4_h: "Delivery", step4_p: "Deliver test report with certified sign-off and acceptance Q&A support.",
+                tag_faq: "FAQ", faq_title: "Questions You May Have", faq_desc: "Other questions? Contact me directly, reply within 24 hours.",
+                faq1_q: "How long does a test report take?",
+                faq1_a: "It depends on project scope and testing type. After discussing requirements I'll give a clear timeline. Urgent projects can be prioritized, and the AI toolchain significantly speeds up writing and organizing.",
+                faq2_q: "Do you support remote delivery?",
+                faq2_a: "Absolutely. Remote projects are delivered remotely with online communication and progress updates. In-person meetings are also available in Shenzhen.",
+                faq3_q: "Is the test report professionally certified?",
+                faq3_a: "Yes. I hold the National Software Evaluator vocational certificate, and reports can carry my certified sign-off, meeting the institutional requirements for government bidding and acceptance.",
+                faq4_q: "What standards does accessibility testing follow?",
+                faq4_a: "Dual compliance against WCAG international standards and Chinese accessibility standards, covering screen reader compatibility and full keyboard navigation, with remediation advice and retesting.",
+                faq5_q: "How is pricing calculated?",
+                faq5_a: "Quoted based on project scope, testing type and delivery timeline. We align on requirements first, then a clear proposal. Solo delivery means no middlemen and better value.",
                 footer_cert: "Computer Technology & Software Professional Qualification (Intermediate) · Software Evaluator · MOHRSS + MIIT Certified"
             }
         };
@@ -1898,6 +2331,88 @@
                 }
             });
         })();
+
+        // ==================== Scroll progress bar ====================
+        (function() {
+            let bar = document.getElementById('scrollProgress');
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'scrollProgress';
+                document.body.appendChild(bar);
+            }
+            window.addEventListener('scroll', () => {
+                const h = document.documentElement;
+                const max = h.scrollHeight - h.clientHeight;
+                const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+                bar.style.width = pct + '%';
+            }, { passive: true });
+        })();
+
+        // ==================== Reveal on scroll ====================
+        (function() {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const els = document.querySelectorAll('.reveal');
+            if (reduce || !('IntersectionObserver' in window)) {
+                els.forEach(el => el.classList.add('visible'));
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            els.forEach(el => io.observe(el));
+        })();
+
+        // ==================== Stat number count-up ====================
+        (function() {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) return;
+            const nums = document.querySelectorAll('.stat-number');
+            if (!nums.length || !('IntersectionObserver' in window)) return;
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = parseInt(el.textContent.trim(), 10);
+                    if (!isNaN(target)) {
+                        let start = null;
+                        const dur = 1100;
+                        function step(ts) {
+                            if (!start) start = ts;
+                            const p = Math.min((ts - start) / dur, 1);
+                            const eased = 1 - Math.pow(1 - p, 3);
+                            el.textContent = Math.round(target * eased);
+                            if (p < 1) requestAnimationFrame(step);
+                            else el.textContent = target;
+                        }
+                        requestAnimationFrame(step);
+                    }
+                    io.unobserve(el);
+                });
+            }, { threshold: 0.6 });
+            nums.forEach(n => io.observe(n));
+        })();
+
+        // ==================== FAQ accordion ====================
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isOpen = item.classList.contains('open');
+                // Close others (accordion style)
+                document.querySelectorAll('.faq-item').forEach(other => {
+                    other.classList.remove('open');
+                    other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
     </script>
 </body>
 </html>
