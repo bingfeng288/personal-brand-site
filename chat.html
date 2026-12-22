@@ -28,7 +28,10 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
         }
@@ -95,17 +98,18 @@
         /* Chat container */
         .chat-container {
             flex: 1;
+            min-height: 0;
             max-width: 800px;
             width: 100%;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 60px);
         }
 
         /* Messages area */
         .messages {
             flex: 1;
+            min-height: 0;
             overflow-y: auto;
             padding: 24px 16px;
             display: flex;
@@ -299,7 +303,9 @@
 
         /* Input area */
         .input-area {
+            flex-shrink: 0;
             padding: 16px;
+            padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
             background: var(--card-bg);
             border-top: 1px solid var(--border);
         }
@@ -396,11 +402,13 @@
 
         /* Mobile */
         @media (max-width: 640px) {
-            .chat-container { height: calc(100vh - 56px); }
             header { padding: 10px 16px; }
             .messages { padding: 16px 12px; }
             .message { max-width: 92%; }
-            .input-area { padding: 12px; }
+            .input-area {
+                padding: 12px;
+                padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            }
         }
     </style>
 </head>
