@@ -822,26 +822,37 @@
         .copy-wechat-btn {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 6px 14px;
-            background: var(--bg-alt);
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--surface-pill);
             color: var(--primary);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
+            border: 1px solid var(--accent-border);
+            border-radius: var(--radius-pill);
             font-size: 0.8125rem;
             font-weight: 600;
+            line-height: 1;
             cursor: pointer;
-            transition: all var(--transition);
+            min-height: 36px;
+            transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
         }
+        .copy-wechat-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
         .copy-wechat-btn:hover {
-            background: var(--brand-gradient);
-            color: var(--on-accent);
-            border-color: transparent;
+            background: var(--accent-light);
+            border-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .copy-wechat-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--accent-light);
+            border-color: var(--accent);
         }
         .copy-wechat-btn.copied {
-            background: var(--success);
-            color: var(--on-accent);
+            background: var(--success-light);
+            color: var(--success-text);
             border-color: var(--success);
+            box-shadow: 0 0 0 3px var(--success-light);
+            transform: none;
         }
 
         /* ========== Footer ========== */
@@ -1749,7 +1760,7 @@
                                 <strong data-i18n="contact_wechat_label">微信</strong>
                                 <div style="margin-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                                     <span style="font-weight: 600; color: var(--primary); font-size: 1.05rem;">18336972050</span>
-                                    <button type="button" class="copy-wechat-btn" data-i18n="form_copy_wechat">📋 复制微信号</button>
+                                    <button type="button" class="copy-wechat-btn" data-i18n="form_copy_wechat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制微信号</button>
                                 </div>
                                 <span style="font-size: 0.8125rem; color: var(--text-muted);" data-i18n="contact_wechat_note">请备注「测试服务」</span>
                             </div>
@@ -1905,7 +1916,7 @@
                 form_contact_required: "请输入手机号", form_contact_invalid: "请输入正确的11位手机号",
                 form_message: "项目需求", form_message_ph: "简单描述项目类型、验收时间、当前测试状况...",
                 form_submit: "发送邮件", form_or: "或",
-                form_copy_wechat: "📋 复制微信号，直接联系",
+                form_copy_wechat: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>复制微信号，直接联系",
                 form_hint: "点击发送邮件将打开邮箱客户端，24 小时内回复",
                 footer_name: "柳秉含", footer_role: "软件评测师 · 测试交付专家",
                 tag_ai: "AI 加速", ai_title: "AI 不是噱头，是实实在在的交付效率",
@@ -2041,7 +2052,7 @@
                 form_contact_required: "Phone number is required", form_contact_invalid: "Please enter a valid 11-digit phone number",
                 form_message: "Project Needs", form_message_ph: "Briefly describe project type, acceptance timeline, current testing status...",
                 form_submit: "Send Email", form_or: "or",
-                form_copy_wechat: "📋 Copy WeChat ID",
+                form_copy_wechat: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>Copy WeChat ID",
                 form_hint: "Click send to open email client, reply within 24 hours",
                 footer_name: "Binghan Liu", footer_role: "Software Evaluator · Testing Delivery Expert",
                 tag_ai: "AI ACCELERATION", ai_title: "AI Isn't a Gimmick — It's Real Delivery Efficiency",
@@ -2262,13 +2273,17 @@
             document.querySelector('.copy-wechat-btn').addEventListener('click', function() {
                 const btn = this;
                 const wechatId = '18336972050';
+                const checkIcon = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='20 6 9 17 4 12'/></svg>";
                 function showCopied() {
+                    if (btn.dataset.copied === '1') return;
+                    btn.dataset.copied = '1';
                     btn.classList.add('copied');
-                    const original = btn.textContent;
-                    btn.textContent = currentLang === 'en' ? '✅ Copied' : '✅ 已复制';
+                    const original = btn.innerHTML;
+                    btn.innerHTML = checkIcon + (currentLang === 'en' ? 'Copied' : '已复制');
                     setTimeout(() => {
                         btn.classList.remove('copied');
-                        btn.textContent = original;
+                        btn.innerHTML = original;
+                        delete btn.dataset.copied;
                     }, 2000);
                 }
                 if (navigator.clipboard && navigator.clipboard.writeText) {
