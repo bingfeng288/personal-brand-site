@@ -11,7 +11,7 @@
 
     // ===== 可配置项 =====
     var CFG = {
-        clarityId: '',   // ← 填 Clarity 项目 ID，例如 'a1b2c3d4e5'；留空 = 不启用
+        clarityId: 'zx0t1xbz15',   // ← Clarity 项目 ID；留空 = 不启用
         selfTrack: true, // 自建匿名计数开关
         endpoint: 'https://mars-ai-chat-ykcfxzbb.edgeone.run/api/track'
     };
