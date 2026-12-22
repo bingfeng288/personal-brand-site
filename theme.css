@@ -85,9 +85,11 @@
     --diff-text-soft: var(--Theme-textBody);
     --step-bg: linear-gradient(135deg, #0E7490, #2663EB);
     --step-text: #FFFFFF;
+    --call-solid: #0E7490;
     --call-bg: linear-gradient(135deg, #0E7490 0%, #1D4ED8 100%);
     --call-text: #FFFFFF;
     --call-glow: rgba(14, 116, 144, 0.26);
+    --call-icon-bg: rgba(255, 255, 255, 0.18);
     --call-ring: rgba(8, 145, 178, 0.38);
     --copied-bg: linear-gradient(135deg, #E0F2FF 0%, #DBEAFE 100%);
     --copied-text: #0B647C;
@@ -174,9 +176,11 @@
     --diff-bg: linear-gradient(135deg, #172642 0%, #1A2E4F 100%);
     --step-bg: linear-gradient(135deg, #21D4ED, #3B82F5);
     --step-text: #081426;
+    --call-solid: #21D4ED;
     --call-bg: linear-gradient(135deg, #21D4ED 0%, #38BDF8 52%, #60A5FA 100%);
     --call-text: #081426;
     --call-glow: rgba(33, 212, 237, 0.28);
+    --call-icon-bg: rgba(8, 20, 38, 0.12);
     --call-ring: rgba(33, 212, 237, 0.48);
     --copied-bg: linear-gradient(135deg, rgba(33, 212, 237, 0.18) 0%, rgba(59, 130, 245, 0.18) 100%);
     --copied-text: #67E8F9;
@@ -248,9 +252,11 @@
         --diff-bg: linear-gradient(135deg, #172642 0%, #1A2E4F 100%);
         --step-bg: linear-gradient(135deg, #21D4ED, #3B82F5);
         --step-text: #081426;
+        --call-solid: #21D4ED;
         --call-bg: linear-gradient(135deg, #21D4ED 0%, #38BDF8 52%, #60A5FA 100%);
         --call-text: #081426;
         --call-glow: rgba(33, 212, 237, 0.28);
+        --call-icon-bg: rgba(8, 20, 38, 0.12);
         --call-ring: rgba(33, 212, 237, 0.48);
         --copied-bg: linear-gradient(135deg, rgba(33, 212, 237, 0.18) 0%, rgba(59, 130, 245, 0.18) 100%);
         --copied-text: #67E8F9;
