@@ -30,6 +30,46 @@
     <link rel="stylesheet" href="theme.css">
     <script src="theme.js"></script>
     <style>
+        /* 联系区按钮令牌：内联兜底，避免外部 theme.css 版本不同步导致按钮背景丢失 */
+        :root {
+            --call-solid: #0E7490;
+            --call-bg: linear-gradient(135deg, #0E7490 0%, #1D4ED8 100%);
+            --call-text: #FFFFFF;
+            --call-glow: rgba(14, 116, 144, 0.26);
+            --call-ring: rgba(8, 145, 178, 0.38);
+            --call-icon-bg: rgba(255, 255, 255, 0.18);
+            --copied-bg: linear-gradient(135deg, #E0F2FF 0%, #DBEAFE 100%);
+            --copied-text: #0B647C;
+            --copied-border: rgba(8, 145, 178, 0.52);
+            --copied-glow: rgba(8, 145, 178, 0.18);
+        }
+        [data-theme="dark"] {
+            --call-solid: #21D4ED;
+            --call-bg: linear-gradient(135deg, #21D4ED 0%, #38BDF8 52%, #60A5FA 100%);
+            --call-text: #081426;
+            --call-glow: rgba(33, 212, 237, 0.28);
+            --call-ring: rgba(33, 212, 237, 0.48);
+            --call-icon-bg: rgba(8, 20, 38, 0.12);
+            --copied-bg: linear-gradient(135deg, rgba(33, 212, 237, 0.18) 0%, rgba(59, 130, 245, 0.18) 100%);
+            --copied-text: #67E8F9;
+            --copied-border: rgba(33, 212, 237, 0.52);
+            --copied-glow: rgba(33, 212, 237, 0.22);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --call-solid: #21D4ED;
+                --call-bg: linear-gradient(135deg, #21D4ED 0%, #38BDF8 52%, #60A5FA 100%);
+                --call-text: #081426;
+                --call-glow: rgba(33, 212, 237, 0.28);
+                --call-ring: rgba(33, 212, 237, 0.48);
+                --call-icon-bg: rgba(8, 20, 38, 0.12);
+                --copied-bg: linear-gradient(135deg, rgba(33, 212, 237, 0.18) 0%, rgba(59, 130, 245, 0.18) 100%);
+                --copied-text: #67E8F9;
+                --copied-border: rgba(33, 212, 237, 0.52);
+                --copied-glow: rgba(33, 212, 237, 0.22);
+            }
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
@@ -789,36 +829,43 @@
         }
 
 
-        /* Call link button · 品牌青蓝渐变胶囊 */
+        /* Call link button · 品牌青蓝渐变胶囊（图标圆形底座 + 等宽数字） */
         .call-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 11px 24px;
-            background: var(--call-bg);
-            color: var(--call-text);
-            border: 1px solid transparent;
-            border-radius: var(--radius-pill);
+            gap: 9px;
+            padding: 10px 22px 10px 14px;
+            background-color: var(--call-solid, #0E7490);
+            background-image: var(--call-bg, linear-gradient(135deg, #0E7490 0%, #1D4ED8 100%));
+            color: var(--call-text, #FFFFFF);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-pill, 50px);
             font-weight: 600;
             font-size: 0.9375rem;
             letter-spacing: 0.01em;
+            font-variant-numeric: tabular-nums;
             text-decoration: none;
             transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
-            box-shadow: 0 6px 18px -4px var(--call-glow), inset 0 1px 0 rgba(255,255,255,0.24);
-            min-height: 44px;
+            box-shadow: 0 8px 20px -6px var(--call-glow, rgba(14, 116, 144, 0.26)), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            min-height: 46px;
         }
         .call-link:hover {
-            color: var(--call-text);
+            color: var(--call-text, #FFFFFF);
             filter: brightness(1.06);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px -4px var(--call-glow), inset 0 1px 0 rgba(255,255,255,0.32);
+            box-shadow: 0 12px 26px -6px var(--call-glow, rgba(14, 116, 144, 0.26)), inset 0 1px 0 rgba(255, 255, 255, 0.34);
         }
         .call-link:active { transform: translateY(0); }
         .call-link:focus-visible {
             outline: none;
-            box-shadow: 0 0 0 3px var(--call-ring), 0 6px 18px -4px var(--call-glow);
+            box-shadow: 0 0 0 3px var(--call-ring, rgba(8, 145, 178, 0.38)), 0 8px 20px -6px var(--call-glow, rgba(14, 116, 144, 0.26));
         }
-        .call-link svg { width: 17px; height: 17px; flex-shrink: 0; }
+        .call-link svg {
+            width: 17px; height: 17px; flex-shrink: 0;
+            padding: 6px; box-sizing: content-box;
+            border-radius: 50%;
+            background: var(--call-icon-bg, rgba(255, 255, 255, 0.18));
+        }
         .copy-wechat-btn {
             display: inline-flex;
             align-items: center;
@@ -848,10 +895,10 @@
             border-color: var(--accent);
         }
         .copy-wechat-btn.copied {
-            background: var(--copied-bg);
-            color: var(--copied-text);
-            border-color: var(--copied-border);
-            box-shadow: 0 0 0 3px var(--copied-glow);
+            background: var(--copied-bg, linear-gradient(135deg, #E0F2FF 0%, #DBEAFE 100%));
+            color: var(--copied-text, #0B647C);
+            border-color: var(--copied-border, rgba(8, 145, 178, 0.52));
+            box-shadow: 0 0 0 3px var(--copied-glow, rgba(8, 145, 178, 0.18));
             transform: none;
         }
 
