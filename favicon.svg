@@ -1,23 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="柳秉含 · 软件评测师">
+  <!-- 柳秉含个人品牌站 Icon：认证之盾（Verified Shield）
+       品牌渐变对齐 theme.css 的 brand-gradient；白盾象征资质认证，粗对勾象征验收通过；
+       实心几何与粗笔画保证 16px 浏览器标签页下的可读性。 -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f2027"/>
-      <stop offset="50%" stop-color="#1a365d"/>
-      <stop offset="100%" stop-color="#2d5a87"/>
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="56%" stop-color="#2663EB"/>
+      <stop offset="100%" stop-color="#7D3DED"/>
     </linearGradient>
-    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0d78c"/>
-      <stop offset="100%" stop-color="#c9a84c"/>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="check" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffe8a0"/>
-      <stop offset="100%" stop-color="#d4b35a"/>
+    <linearGradient id="shield" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4F6FF"/>
+    </linearGradient>
+    <linearGradient id="check" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#2663EB"/>
     </linearGradient>
   </defs>
-  <!-- Rounded square background with gradient -->
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <!-- Shield shape with gold gradient stroke -->
-  <path d="M32 10 L50 18 L50 36 C50 48 32 56 32 56 C32 56 14 48 14 36 L14 18 Z" fill="none" stroke="url(#shield)" stroke-width="2.5" opacity="0.95"/>
-  <!-- Checkmark inside shield with bright gold gradient -->
-  <path d="M24 32 L30 38 L42 24" fill="none" stroke="url(#check)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#sheen)"/>
+  <rect x="1.75" y="1.75" width="60.5" height="60.5" rx="15.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.5"/>
+  <path d="M32 10.5 L49 17.2 V32.2 C49 44.2 41.6 51.4 32 55.8 C22.4 51.4 15 44.2 15 32.2 V17.2 Z" fill="url(#shield)"/>
+  <path d="M23.2 33 L29.6 39.4 L41.4 26.2" fill="none" stroke="url(#check)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
