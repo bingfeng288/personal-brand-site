@@ -61,6 +61,13 @@
             transition: background 0.2s;
         }
         .back-link:hover { background: var(--bg-alt); }
+        .header-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            display: block;
+        }
         .header-title {
             font-size: 1.1rem;
             font-weight: 700;
@@ -403,6 +410,7 @@
         /* Mobile */
         @media (max-width: 640px) {
             header { padding: 10px 16px; }
+            .header-mark { display: none; }
             .messages { padding: 16px 12px; }
             .message { max-width: 92%; }
             .input-area {
@@ -416,6 +424,7 @@
 
 <header>
     <a href="https://www.one-person-testing.top/" class="back-link">← 返回主页</a>
+    <img class="header-mark" src="brand-logo/logo-mark.svg" alt="" width="36" height="36">
     <div>
         <div class="header-title" id="header-title">AI 咨询 · 柳秉含</div>
         <div class="header-subtitle" id="header-subtitle">软件评测师 · 7 年测试经验</div>

@@ -46,7 +46,8 @@
 ├── theme.css                    # Ardot 双主题设计令牌（--Theme-* 与站点语义别名）
 ├── theme.js                     # 主题三态切换、localStorage 持久化、theme-color 联动
 ├── analytics.js                 # Microsoft Clarity + 可选自建匿名计数
-├── favicon.svg / favicon.ico    # 品牌「认证之盾」矢量 / 多尺寸标签页图标
+├── brand-logo/                  # Ardot 设计的个人品牌 Logo（图标、横版/竖版、深浅双主题 PNG + SVG）
+├── favicon.svg / favicon.ico    # 品牌「认证之盾」矢量 / 多尺寸标签页图标（同步自 brand-logo/logo-mark.svg）
 ├── apple-touch-icon.png         # iOS 主屏图标（180×180，满铺背景）
 ├── icon-192.png / icon-512.png  # PWA / 搜索引擎应用图标
 ├── favicon-ai.png               # AI 版图标（历史素材，页面未引用）

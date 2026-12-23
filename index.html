@@ -146,6 +146,31 @@
             letter-spacing: -0.02em;
         }
         .logo span { color: var(--accent); }
+        .brand-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: block;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-brand img {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
 
         .nav-links {
             display: flex;
@@ -1430,7 +1455,10 @@
 
     <nav id="navbar" role="navigation" aria-label="主导航">
         <div class="container">
-            <div class="logo" data-i18n="logo_name" aria-label="柳秉含">柳秉含<span>.</span></div>
+            <a href="https://www.one-person-testing.top/" class="brand-lockup" aria-label="柳秉含 · 返回首页">
+                <img class="brand-mark" src="brand-logo/logo-mark.svg" alt="" width="38" height="38">
+                <div class="logo" data-i18n="logo_name" aria-label="柳秉含">柳秉含<span>.</span></div>
+            </a>
             <ul class="nav-links">
                 <li><a href="#about" data-i18n="nav_about">关于</a></li>
                 <li><a href="#services" data-i18n="nav_services">服务</a></li>
@@ -1991,7 +2019,7 @@
 
     <footer role="contentinfo">
         <div class="container">
-            <p>© 2026 <span data-i18n="footer_name">柳秉含</span> · <span data-i18n="footer_role">软件评测师 · 测试交付专家</span></p>
+            <p class="footer-brand"><img src="brand-logo/logo-mark.svg" alt="" width="24" height="24">© 2026 <span data-i18n="footer_name">柳秉含</span> · <span data-i18n="footer_role">软件评测师 · 测试交付专家</span></p>
             <p style="margin-top: 8px; font-size: 0.8125rem; opacity: 0.7;" data-i18n="footer_cert">
                 计算机技术与软件专业技术资格（中级）· 软件评测师 · 人社部 + 工信部认证
             </p>
