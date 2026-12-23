@@ -22,7 +22,7 @@
 - **响应式与多端适配**：PC / 平板 / H5 自适应，配套手表 / TV 设计稿见 Ardot 文件 `760820686100918`。
 - **AI 咨询分身**：前端仅发 `{ messages }`，后端锁定本地 Ollama 模型与系统人设，支持 Markdown 表格与代码块一键复制。
 - **SEO / GEO 就绪**：Open Graph、Twitter Card、Schema.org `Person` JSON-LD、`robots.txt`、`sitemap.xml`、`llms.txt`，面向搜索引擎与 AI 搜索双重优化。
-- **流量监测**：Microsoft Clarity（项目 ID `zx0t1xbz15`），无第三方 Cookie / 设备指纹；自建匿名计数默认关闭。
+- **流量监测**：Cloudflare Web Analytics（token `98a7cc3588b74c8e8f66ef983af2d77c`）+ Microsoft Clarity（项目 ID `zx0t1xbz15`），均无第三方 Cookie / 设备指纹；自建匿名计数默认关闭。
 
 ## 页面板块
 
@@ -45,7 +45,7 @@
 ├── chat.html                    # AI 咨询页（Markdown 渲染 + 代码块复制）
 ├── theme.css                    # Ardot 双主题设计令牌（--Theme-* 与站点语义别名）
 ├── theme.js                     # 主题三态切换、localStorage 持久化、theme-color 联动
-├── analytics.js                 # Microsoft Clarity + 可选自建匿名计数
+├── analytics.js                 # Microsoft Clarity + 可选自建匿名计数（三个页面另直接引入 Cloudflare Web Analytics）
 ├── brand-logo/                  # Ardot 设计的个人品牌 Logo（图标、横版/竖版、深浅双主题 PNG + SVG）
 ├── favicon.svg / favicon.ico    # 网站圆形标签页图标（正圆底板「认证之盾」，与圆角方形品牌 Logo 区分）
 ├── apple-touch-icon.png         # iOS 主屏图标（180×180，满铺背景）
@@ -145,6 +145,7 @@ curl https://ai.one-person-testing.top/health
 
 ## 监测与 SEO
 
+- **Cloudflare Web Analytics**：入口 https://dash.cloudflare.com/ → 对应域名 → Web Analytics；token `98a7cc3588b74c8e8f66ef983af2d77c`，以 `<script type="module" data-cf-beacon>` 形式直接加在 index / chat / thanks 三页 `</body>` 前，查看 PV、访客、来源、热门页面与国家，无 Cookie。
 - **Microsoft Clarity**：入口 https://clarity.microsoft.com/ ，项目 ID `zx0t1xbz15`，在 `analytics.js` 配置；查看来源、搜索词、热力图与录屏。
 - **自建匿名计数**：`analytics.js` 中 `selfTrack: false` 默认关闭；待 EdgeOne 鉴权解除并绑定 KV 后再改为 `true`。
 - **对外说明**：`seo-geo-brief.html` 汇总了关键词、GEO 策略与提交入口，可直接发给合作方。
