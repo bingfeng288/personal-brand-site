@@ -148,7 +148,7 @@ curl https://ai.one-person-testing.top/health
 - **Cloudflare Web Analytics**：入口 https://dash.cloudflare.com/ → 对应域名 → Web Analytics；token `98a7cc3588b74c8e8f66ef983af2d77c`，以 `<script type="module" data-cf-beacon>` 形式直接加在 index / chat / thanks 三页 `</body>` 前，查看 PV、访客、来源、热门页面与国家，无 Cookie。
 - **Microsoft Clarity**：入口 https://clarity.microsoft.com/ ，项目 ID `zx0t1xbz15`，在 `analytics.js` 配置；查看来源、搜索词、热力图与录屏。
 - **自建匿名计数**：`analytics.js` 中 `selfTrack: false` 默认关闭；待 EdgeOne 鉴权解除并绑定 KV 后再改为 `true`。
-- **百度站长验证**：`index.html` 已加 `<meta name="baidu-site-verification" content="codeva-04gp1YD1ur" />`，可在百度搜索资源平台完成站点归属验证与 sitemap 提交。
+- **百度站长验证**：`index.html` 已加两条 `<meta name="baidu-site-verification">`（`codeva-04gp1YD1ur`、`codeva-2nQkvXVFin`），可在百度搜索资源平台完成站点归属验证与 sitemap 提交。
 - **对外说明**：`seo-geo-brief.html` 汇总了关键词、GEO 策略与提交入口，可直接发给合作方。
 
 ## 安全与同步约定
