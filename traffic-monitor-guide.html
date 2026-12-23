@@ -144,7 +144,8 @@
         <table>
             <thead><tr><th>方案</th><th>能看到什么</th><th>数据归属</th><th>状态</th></tr></thead>
             <tbody>
-                <tr><td><b>微软 Clarity</b></td><td>实时访客、来源、搜索词、点击热力图、录屏</td><td>微软（免费）</td><td><span class="status todo">待填项目 ID</span></td></tr>
+                <tr><td><b>Cloudflare Web Analytics</b></td><td>PV、访客、来源、热门页面、国家，无 Cookie</td><td>Cloudflare（免费）</td><td><span class="status done">已接入</span></td></tr>
+                <tr><td><b>微软 Clarity</b></td><td>实时访客、来源、搜索词、点击热力图、录屏</td><td>微软（免费）</td><td><span class="status done">已接入</span></td></tr>
                 <tr><td><b>自建匿名计数</b></td><td>PV / UV / 来源 / 页面 / 国家，无 Cookie 无指纹</td><td>自己的 EdgeOne KV</td><td><span class="status todo">待开通 KV</span></td></tr>
             </tbody>
         </table>
@@ -153,7 +154,8 @@
     <section>
         <h2>二、已经做好的部分 <span class="status done">代码就绪</span></h2>
         <ul>
-            <li><code>analytics.js</code>：统一埋点脚本，集中配置，Clarity ID 留空时自动跳过、不报错。</li>
+            <li><code>analytics.js</code>：统一埋点脚本，集中配置 Clarity（ID <code>zx0t1xbz15</code>）与可选自建计数，ID 留空时自动跳过、不报错。</li>
+            <li>Cloudflare Web Analytics：token <code>98a7cc3588b74c8e8f66ef983af2d77c</code>，以 <code>&lt;script type="module" data-cf-beacon&gt;</code> 直接写在三个页面 <code>&lt;/body&gt;</code> 前。</li>
             <li><code>edge-functions/api/track.js</code>：计数写入端，IP 单向哈希去重 UV、不存明文 IP；KV 未绑定时优雅降级。</li>
             <li><code>edge-functions/api/stats.js</code>：数据读取端，返回 JSON。</li>
             <li>三个页面（index / chat / thanks）已在 <code>&lt;/body&gt;</code> 前接入脚本。</li>
