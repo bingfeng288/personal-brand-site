@@ -7,6 +7,7 @@
 <meta name="description" content="国家认证软件评测师柳秉含，7 年软件测试实战，以 AI 加速测试交付：测试报告与验收、测试基建搭建、信息无障碍测试。一人全栈交付，持证签字。">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="dateUpdate" content="2026-12-30">
+<meta name="theme-color" content="#F7FAFC">
 <link rel="canonical" href="https://www.one-person-testing.top/brand-promo-article.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
@@ -17,6 +18,8 @@
 <meta property="og:description" content="持证软件评测师柳秉含：用 AI 加速测试交付，一人全栈完成测试报告与验收、测试基建搭建、信息无障碍测试。">
 <meta property="og:image" content="https://www.one-person-testing.top/brand-logo/logo-200x200-on-light.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,210 +45,374 @@
 }
 </script>
 <style>
+  /* 按钮令牌内联兜底，避免外部 theme.css 版本不同步导致背景丢失 */
   :root {
-    --navy: #0F2440;
-    --navy-2: #17345A;
-    --gold: #C4933F;
-    --gold-soft: #F6ECD9;
-    --ink: #1B2A3D;
-    --muted: #5A6B80;
-    --line: #E2E8F0;
-    --bg: #F7F9FC;
-    --card: #FFFFFF;
+    --call-bg: linear-gradient(135deg, #0E7490 0%, #1D4ED8 100%);
+    --call-text: #FFFFFF;
+    --call-glow: rgba(14, 116, 144, 0.26);
   }
+  [data-theme="dark"], :root:not([data-theme]) {
+    --call-glow: rgba(33, 212, 237, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --call-bg: linear-gradient(135deg, #21D4ED 0%, #38BDF8 52%, #60A5FA 100%);
+      --call-text: #081426;
+    }
+  }
+  [data-theme="dark"] {
+    --call-bg: linear-gradient(135deg, #21D4ED 0%, #38BDF8 52%, #60A5FA 100%);
+    --call-text: #081426;
+  }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    line-height: 1.85;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
   }
+  a { color: var(--primary); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .container { max-width: 1312px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---- 顶部导航：与主站一致 ---- */
+  #navbar {
+    position: sticky; top: 0;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: box-shadow var(--transition-slow);
+  }
+  #navbar.scrolled { box-shadow: var(--shadow); }
+  #navbar .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .brand-lockup {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; flex-shrink: 0;
+  }
+  .brand-mark { width: 38px; height: 38px; display: block; border-radius: 10px; flex-shrink: 0; }
+  .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; font-size: 0.9375rem; font-weight: 500; margin: 0; padding: 0; }
+  .nav-links a { color: var(--text-light); padding: 8px 0; position: relative; text-decoration: none; }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--accent); transition: width var(--transition);
+  }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after { width: 100%; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-consult { color: var(--primary); font-weight: 600; }
+  .nav-controls { display: flex; align-items: center; gap: 8px; }
+
+  /* ---- 文章 Hero ---- */
   .hero {
-    background: linear-gradient(135deg, #0B1C33 0%, #123058 58%, #193F6E 100%);
-    color: #F8FAFC;
-    padding: 72px 20px 64px;
+    background: var(--hero-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 0 72px;
     position: relative;
     overflow: hidden;
   }
-  .hero::after {
-    content: "";
-    position: absolute;
-    width: 460px; height: 460px;
-    right: -140px; top: -160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(196,147,63,.28), transparent 68%);
+  .hero-ring {
+    position: absolute; top: -60px; right: -60px;
+    width: 460px; height: 460px; pointer-events: none; opacity: 0.9;
   }
-  .hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
-  .kicker {
-    display: inline-block;
-    font-size: 12px; letter-spacing: .16em;
-    color: #E7C88B;
-    border: 1px solid rgba(231,200,139,.45);
-    border-radius: 999px;
-    padding: 4px 14px;
-    margin-bottom: 22px;
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 48px; align-items: start;
   }
-  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.35; margin: 0 0 18px; font-weight: 700; letter-spacing: -.01em; }
-  .sub { font-size: 16px; color: #C7D6E8; margin: 0; max-width: 640px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-size: 13px; color: #A9C0DA; }
-  .meta b { color: #F2D49B; font-weight: 600; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
-  article {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 48px 52px;
-    margin-top: -24px;
-    position: relative;
-    z-index: 2;
-    box-shadow: 0 18px 50px rgba(15,36,64,.06);
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 6px 16px; border-radius: var(--radius-pill);
+    background: var(--surface-badge); color: var(--primary);
+    font-size: 13px; font-weight: 600; margin-bottom: 22px;
   }
-  h2 { font-size: 21px; color: var(--navy); margin: 40px 0 14px; padding-left: 14px; border-left: 3px solid var(--gold); line-height: 1.45; }
-  h2:first-child { margin-top: 0; }
-  p { margin: 0 0 18px; font-size: 15.5px; }
-  .lead { font-size: 17px; color: var(--navy-2); }
-  blockquote {
-    margin: 26px 0;
-    padding: 18px 22px;
-    background: var(--gold-soft);
-    border-left: 3px solid var(--gold);
-    border-radius: 0 8px 8px 0;
-    color: #5B431A;
-    font-size: 15px;
+  h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.3; margin: 0 0 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--hero-text); }
+  .sub { font-size: 17px; line-height: 1.75; color: var(--hero-text-soft); margin: 0 0 18px; max-width: 680px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--hero-text-muted); margin-bottom: 28px; }
+  .meta b { color: var(--hero-text); font-weight: 600; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 28px; border-radius: var(--radius-pill);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
   }
-  blockquote p:last-child { margin-bottom: 0; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 28px; }
-  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px; background: #FCFDFE; }
-  .card b { display: block; color: var(--navy); font-size: 15px; margin-bottom: 6px; }
-  .card span { font-size: 13px; color: var(--muted); line-height: 1.65; display: block; }
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
-  .fact { text-align: center; padding: 16px 8px; border-radius: 10px; background: #F2F6FB; }
-  .fact strong { display: block; font-size: 26px; color: var(--navy); line-height: 1.2; }
-  .fact span { font-size: 12px; color: var(--muted); }
-  ul { padding-left: 20px; margin: 0 0 20px; }
-  li { margin-bottom: 8px; font-size: 15px; }
-  .cta {
-    margin-top: 36px;
-    background: linear-gradient(135deg, #0F2440, #17345A);
-    color: #F8FAFC;
-    border-radius: 12px;
-    padding: 28px 30px;
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--call-bg); color: var(--call-text); box-shadow: 0 8px 24px -6px var(--call-glow); }
+  .btn-secondary { background: var(--hero-card-bg); color: var(--hero-text); border: 1px solid var(--hero-outline-border); }
+  .btn-secondary:hover { border-color: var(--accent); background: var(--hero-outline-hover-bg); }
+
+  .hero-side { display: flex; flex-direction: column; gap: 16px; }
+  .profile-card {
+    background: var(--hero-card-bg); border: 1px solid var(--hero-card-border);
+    border-radius: var(--radius-card); padding: 26px 28px;
+    box-shadow: var(--shadow);
   }
-  .cta h2 { color: #F2D49B; border: none; padding: 0; margin: 0 0 10px; font-size: 19px; }
-  .cta p { color: #D7E3F0; font-size: 14.5px; margin-bottom: 12px; }
-  .cta a { color: #F2D49B; text-decoration: none; border-bottom: 1px solid rgba(242,212,155,.5); }
-  .cta .row { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; margin-top: 16px; }
-  .foot { max-width: 780px; margin: 24px auto 60px; padding: 0 20px; font-size: 12.5px; color: var(--muted); }
-  .foot a { color: var(--navy-2); }
+  .cert-tag {
+    display: inline-flex; padding: 5px 14px; border-radius: var(--radius-pill);
+    background: var(--surface-badge); color: var(--primary);
+    font-size: 12px; font-weight: 600; margin-bottom: 14px;
+  }
+  .profile-num { font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--hero-text); letter-spacing: -0.02em; }
+  .profile-desc { font-size: 14px; color: var(--hero-text-soft); line-height: 1.75; margin: 8px 0 16px; }
+  .divider { height: 1px; background: var(--border); margin-bottom: 12px; }
+  .profile-foot { font-size: 12px; color: var(--hero-text-muted); }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .stat-num.accent { color: var(--primary); }
+  .stat-label { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
+
+  /* ---- 正文 ---- */
+  .article-shell { max-width: 1312px; margin: 0 auto; padding: 8px 32px 72px; }
+  .article {
+    max-width: 980px; margin: 0 auto;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius-card); padding: 48px 56px;
+    box-shadow: var(--shadow-sm);
+  }
+  .quote {
+    background: var(--surface-badge); border: 1px solid var(--accent-border);
+    border-radius: var(--radius); padding: 22px 28px; margin: 0 0 36px;
+    color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.8;
+  }
+  h2 {
+    font-size: 26px; font-weight: 700; color: var(--text);
+    margin: 40px 0 16px; line-height: 1.45; letter-spacing: -0.01em;
+  }
+  h2:first-of-type { margin-top: 0; }
+  p { margin: 0 0 18px; font-size: 16px; color: var(--text-light); line-height: 1.85; }
+  strong { color: var(--text); font-weight: 600; }
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 28px; }
+  .service-card {
+    border: 1px solid var(--border); border-radius: var(--radius-card);
+    padding: 22px; background: var(--card-bg); box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .service-icon { width: 28px; height: 28px; display: block; }
+  .service-title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .audience {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 24px 28px;
+    display: flex; flex-direction: column; gap: 10px; margin-top: 18px;
+  }
+  .audience p { margin: 0; font-size: 15px; color: var(--text); line-height: 1.7; }
+  .audience p::before { content: '• '; color: var(--accent); font-weight: 700; }
+
+  /* ---- 底部 CTA ---- */
+  .cta-band {
+    background: var(--cta-bg); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 0;
+  }
+  .cta-inner { max-width: 980px; margin: 0 auto; }
+  .cta-kicker { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 10px; display: block; }
+  .cta-title { font-size: 30px; font-weight: 700; color: var(--cta-text); margin: 0 0 12px; line-height: 1.4; }
+  .cta-desc { font-size: 15px; color: var(--cta-text-soft); margin: 0 0 24px; max-width: 760px; }
+  .cta-contact { font-size: 13px; color: var(--text-muted); margin-top: 20px; line-height: 1.9; }
+  .cta-contact a { color: var(--primary); text-decoration: none; }
+  .cta-contact a:hover { text-decoration: underline; }
+
+  /* ---- 页脚 ---- */
+  .foot {
+    background: var(--footer-bg); color: var(--footer-text-soft);
+    padding: 28px 0; font-size: 13px;
+  }
+  .foot .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .foot-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--footer-text); }
+  .foot-brand img { width: 24px; height: 24px; border-radius: 6px; }
+  .foot a { color: var(--footer-link); text-decoration: none; }
+  .foot a:hover { color: var(--footer-text); }
+
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .stat-row { grid-template-columns: 1fr; }
+    .article { padding: 40px 32px; }
+  }
   @media (max-width: 680px) {
-    .hero { padding: 48px 18px 56px; }
-    article { padding: 30px 22px; }
-    .grid, .facts { grid-template-columns: 1fr; }
-  }
-  @media (prefers-color-scheme: dark) {
-    body { background: #0B1523; color: #DCE6F2; }
-    article { background: #111F33; border-color: #223752; }
-    h2, .card b, .fact strong, h1 { color: #EDF3FA; }
-    h2 { border-left-color: #E0B668; }
-    .sub, .meta, .card span, .fact span, .foot { color: #9DB2CB; }
-    .card, .fact { background: #162840; border-color: #223752; }
-    blockquote { background: #2A2418; border-left-color: #E0B668; color: #E8D2A6; }
-    p, li { color: #D1DFED; }
-    .lead { color: #B9D2EC; }
+    .container { padding: 0 20px; }
+    .nav-links { gap: 16px; font-size: 14px; }
+    .nav-links li:nth-child(-n+4) { display: none; }
+    .hero { padding: 44px 0 52px; }
+    .hero-ring { width: 300px; height: 300px; top: -40px; right: -90px; }
+    .hero-side { grid-template-columns: 1fr; }
+    .article-shell { padding: 8px 20px 48px; }
+    .article { padding: 28px 22px; border-radius: var(--radius-lg); }
+    h2 { font-size: 21px; }
+    .service-grid { grid-template-columns: 1fr; }
+    .cta-band { padding: 44px 0; }
+    .cta-title { font-size: 24px; }
+    .btn { width: 100%; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <span class="kicker">个人品牌推广软文 · 可发布版</span>
-    <h1>项目快验收了，却找不到一个<br>能签字的人</h1>
-    <p class="sub">这不是段子，是很多政务与中小企业项目在交付前最后一公里的真实处境。我是柳秉含，国家认证软件评测师，用 AI 加速把测试交付这件事，做成一个人的完整闭环。</p>
-    <div class="meta">
-      <span>作者：<b>柳秉含（Mars）</b></span>
-      <span><b>广东深圳</b> · 可面谈 / 全国远程</span>
-      <span>官网：<b>one-person-testing.top</b></span>
+<nav id="navbar" role="navigation" aria-label="主导航">
+    <div class="container">
+        <a href="https://www.one-person-testing.top/" class="brand-lockup" aria-label="柳秉含 · 返回首页">
+            <img class="brand-mark" src="brand-logo/logo-mark.svg" alt="" width="38" height="38">
+            <div class="logo">柳秉含<span>.</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="https://www.one-person-testing.top/#about">关于</a></li>
+            <li><a href="https://www.one-person-testing.top/#services">服务</a></li>
+            <li><a href="https://www.one-person-testing.top/#credentials">资质</a></li>
+            <li><a href="https://www.one-person-testing.top/#experience">经历</a></li>
+            <li><a href="https://www.one-person-testing.top/chat.html" class="nav-consult">AI 咨询</a></li>
+            <li><a href="https://www.one-person-testing.top/#contact">联系</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button class="theme-toggle" onclick="cycleTheme()" aria-label="切换主题">
+                <span class="icon-sun" aria-hidden="true">☀️</span>
+                <span class="icon-moon" aria-hidden="true">🌙</span>
+                <span class="icon-auto" aria-hidden="true">🖥️</span>
+            </button>
+        </div>
     </div>
-  </div>
+</nav>
+
+<header class="hero">
+    <svg class="hero-ring" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+        <circle cx="230" cy="230" r="210" stroke="#0891B2" stroke-opacity="0.14" stroke-width="1"/>
+        <circle cx="230" cy="230" r="160" stroke="#2663EB" stroke-opacity="0.12" stroke-width="1"/>
+        <circle cx="230" cy="230" r="110" stroke="#7D3DED" stroke-opacity="0.10" stroke-width="1"/>
+        <circle cx="230" cy="230" r="60" fill="#0891B2" fill-opacity="0.06"/>
+    </svg>
+    <div class="container hero-grid">
+        <div>
+            <span class="badge">个人品牌 · 深度文章</span>
+            <h1>项目快验收了，<br>却找不到一个能签字的人</h1>
+            <p class="sub">国家认证软件评测师柳秉含：把制度性信任与 AI 加速结合，让测试交付变成一个人的完整闭环。</p>
+            <div class="meta">
+                <span>作者：<b>柳秉含（Mars）</b></span>
+                <span><b>广东深圳</b> · 可面谈 / 全国远程</span>
+                <span>2026-12-30 · 阅读约 4 分钟</span>
+            </div>
+            <div class="btn-row">
+                <a href="tel:18336972050" class="btn btn-primary">预约需求沟通</a>
+                <a href="https://www.one-person-testing.top/chat.html" class="btn btn-secondary">与 AI 分身对话</a>
+            </div>
+        </div>
+        <aside class="hero-side" aria-label="资质概览">
+            <div class="profile-card">
+                <span class="cert-tag">国家认证 · 持证签字</span>
+                <div class="profile-num">7 年</div>
+                <div class="profile-desc">软件测试实战经验<br>从零搭建 3 次测试基础设施<br>持软件评测师国家职业资格证书（中级）</div>
+                <div class="divider"></div>
+                <div class="profile-foot">广东深圳 · 可面谈 / 全国远程交付</div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="stat-num">3 次</div>
+                    <div class="stat-label">从 0 到 1 搭建测试体系</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num accent">90%</div>
+                    <div class="stat-label">测试团队不具备无障碍能力</div>
+                </div>
+            </div>
+        </aside>
+    </div>
 </header>
 
-<main class="wrap">
-<article>
+<div class="article-shell">
+<article class="article">
 
-  <p class="lead">做测试这些年，我见过太多项目不是倒在功能没做完，而是倒在「最后一份报告」上：系统上线在即，甲方要一份合规的测试报告，团队里却没人有资格签字；临时找外包，沟通三轮才发现对方既不懂业务，也不了解政务验收的证据链要求。时间被耗掉，信任也被耗掉。</p>
+  <div class="quote">「一人全栈交付」不是省人，而是把责任主体收敛到一个人：不转包、不传话、不因沟通损耗让证据链断掉。持证人亲自做、亲自签，AI 只负责把这件事做得更快、更完整。</div>
 
+  <h2>01 · 拆解问题：缺的不是人手</h2>
+  <p>做测试这些年，我见过太多项目不是倒在功能没做完，而是倒在「最后一份报告」上：系统上线在即，甲方要一份合规的测试报告，团队里却没人有资格签字；临时找外包，沟通三轮才发现对方既不懂业务，也不了解政务验收的证据链要求。时间被耗掉，信任也被耗掉。</p>
   <p>这个问题看似是「人手不够」，拆到第一性原理其实是两件事叠加：<strong>一是制度性信任不能临时拼凑</strong>——报告需要持证背书、需要可追溯的测试证据；<strong>二是大量测试工作是确定性的重复劳动</strong>——用例拆解、回归执行、缺陷归类、文档成稿，恰恰是 AI 工具链最能放大的部分。把这两件事分开看，解法就清楚了：让持证的人对结果负责，让 AI 承担可自动化的执行与整理。</p>
 
-  <blockquote>
-    <p>「一人全栈交付」不是省人，而是把责任主体收敛到一个人：不转包、不传话、不因沟通损耗让证据链断掉。持证人亲自做、亲自签，AI 只负责把这件事做得更快、更完整。</p>
-  </blockquote>
-
-  <h2>一张证书，解决的是「能不能被认可」</h2>
+  <h2>02 · 一张证书，解决的是「能不能被认可」</h2>
   <p>我持有中华人民共和国人力资源和社会保障部与工业和信息化部联合颁发的<strong>软件评测师国家职业资格证书（中级）</strong>，2022 年 11 月批准。对政务信息化项目而言，这不是加分项，而是投标与验收环节里实打实的门槛。</p>
   <p>过去 7 年，我服务过 3 家公司，从零搭建过 3 次测试基础设施，参与过新疆数字政务平台的功能、性能、安全测试与报告编写，独立承担全栈测试与交付。这些经历让我熟悉的不只是测试工具，更是验收方到底会看哪些证据、问哪些问题、卡哪些细节。</p>
 
-  <div class="facts">
-    <div class="fact"><strong>7 年</strong><span>软件测试实战</span></div>
-    <div class="fact"><strong>3 次</strong><span>从零搭建测试基建</span></div>
-    <div class="fact"><strong>持证</strong><span>软件评测师签字背书</span></div>
-  </div>
-
-  <h2>三项服务，对应三个高频痛点</h2>
-  <div class="grid">
-    <div class="card">
-      <b>测试报告与验收服务</b>
-      <span>功能 / 性能 / 安全测试执行，无障碍合规检测，持证签字出具报告。适合临近验收却缺专业测试交付物的项目。</span>
+  <div class="service-grid">
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L20 5.5V11.5C20 16.5 16.7 20.3 12 22C7.3 20.3 4 16.5 4 11.5V5.5L12 2Z" stroke="#0891B2" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12L11 14.5L16 9" stroke="#2663EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="service-title">测试报告与验收服务</div>
+      <div class="service-desc">功能 / 性能 / 安全测试执行，无障碍合规检测，持证签字出具报告。适合临近验收却缺专业交付物的项目。</div>
     </div>
-    <div class="card">
-      <b>测试基建一站式搭建</b>
-      <span>禅道 / Jira / Coding 选型落地，Jenkins / GitHub Actions 流水线，UI 与 API 自动化框架，四环境管理与流程文档体系。</span>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" stroke="#0891B2" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" stroke="#2663EB" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" stroke="#7D3DED" stroke-width="1.8"/><path d="M10 6.5H14M6.5 10V17.5H14" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div class="service-title">测试基建一站式搭建</div>
+      <div class="service-desc">禅道 / Jira / Coding 选型落地，Jenkins / GitHub Actions 流水线，UI / API 自动化框架，四环境管理与流程文档体系。</div>
     </div>
-    <div class="card">
-      <b>信息无障碍测试</b>
-      <span>政务网站与 APP 的 WCAG 与国内标准双对标，屏幕阅读器兼容、键盘全流程验证，附整改建议与复测。</span>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="#0891B2"/><path d="M5 9.5C8 8 16 8 19 9.5M12 9.5V15M12 15L8.5 21M12 15L15.5 21" stroke="#2663EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="service-title">信息无障碍测试</div>
+      <div class="service-desc">政务网站与 APP 的 WCAG 与国内标准双对标，屏幕阅读器兼容、键盘全流程验证，附整改建议与复测。</div>
     </div>
   </div>
 
   <p>其中<strong>信息无障碍</strong>是我比较「偏执」的一块。杭州亚运会志愿者助残经历和残友圈实践，让我意识到：很多被判为「体验问题」的障碍，其实是合规问题，而 90% 的测试团队并不具备这项能力。当政务项目开始把无障碍纳入验收要求，这部分能力往往决定项目能不能顺利收尾。</p>
 
-  <h2>AI 不是噱头，是交付方式的改变</h2>
+  <h2>03 · AI 不是噱头，是交付方式的改变</h2>
   <p>我把 AI 工具链嵌进了需求解析、用例生成、自动化脚本、报告撰写与缺陷分析的全流程。一个具体的例子：报销审批系统回归自动化，我用 Python + Robot Framework 搭建 UI 自动化框架，把原本依赖人工逐条核对的审批流程变成可重复执行的回归集，显著压缩了人工审核时间。</p>
   <p>AI 带来的不是「少测」，而是把人从机械劳动里腾出来，把精力放到真正需要判断力的地方——风险边界怎么定、缺陷分级是否合理、验收证据是否闭环。这也是我一直在做的事：<strong>用 AI 加速测试交付，但不把责任交给 AI</strong>。</p>
 
-  <h2>谁适合找我</h2>
-  <ul>
-    <li><strong>政务信息化项目团队</strong>：临近验收，需要持证的第三方测试报告与合规证据链；</li>
-    <li><strong>中小企业技术负责人</strong>：团队里没有专职测试，或测试基建停留在「靠人肉跑」的阶段；</li>
-    <li><strong>需要无障碍合规的单位</strong>：网站 / APP 面临 WCAG 与国内信息无障碍标准要求；</li>
-    <li><strong>想把测试体系一次性搭起来的团队</strong>：从工具选型、流水线到自动化框架与文档规范，一步到位。</li>
-  </ul>
-  <p>深圳及周边可面谈，异地项目支持远程交付、线上同步进度。报价按项目范围、测试类型与交付周期综合评估，先沟通需求再给明确方案，不玩「先低价进来再加项」的套路。</p>
-
-  <div class="cta">
-    <h2>下一步，先聊清楚你的项目卡在哪</h2>
-    <p>如果你正在为验收报告、测试体系或从零搭建发愁，可以直接访问个人品牌官网了解资质、服务与案例，也可以先和我的 <strong>AI 分身</strong> 对话，快速梳理需求与交付范围。</p>
-    <div class="row">
-      <span>官网：<a href="https://www.one-person-testing.top/">https://www.one-person-testing.top/</a></span>
-      <span>AI 咨询：<a href="https://www.one-person-testing.top/chat.html">/chat.html</a></span>
-    </div>
-    <div class="row">
-      <span>手机 / 微信：18336972050</span>
-      <span>邮箱：mars2728@qq.com</span>
-      <span>GitHub：<a href="https://github.com/bingfeng288">github.com/bingfeng288</a></span>
-    </div>
+  <h2>04 · 谁适合找我</h2>
+  <div class="audience">
+    <p><strong>政务信息化项目团队</strong>：临近验收，需要持证的第三方测试报告与合规证据链；</p>
+    <p><strong>中小企业技术负责人</strong>：团队里没有专职测试，或测试基建停留在「靠人肉跑」的阶段；</p>
+    <p><strong>需要无障碍合规的单位</strong>：网站 / APP 面临 WCAG 与国内信息无障碍标准要求；</p>
+    <p><strong>想把测试体系一次性搭起来的团队</strong>：从工具选型、流水线到自动化框架与文档规范，一步到位。</p>
   </div>
+  <p style="margin-top:20px;">深圳及周边可面谈，异地项目支持远程交付、线上同步进度。报价按项目范围、测试类型与交付周期综合评估，先沟通需求再给明确方案，不玩「先低价进来再加项」的套路。</p>
 
 </article>
-</main>
+</div>
+
+<section class="cta-band" aria-label="合作联系">
+    <div class="container">
+        <div class="cta-inner">
+            <span class="cta-kicker">开始合作</span>
+            <h2 class="cta-title">下一步，先聊清楚你的项目卡在哪</h2>
+            <p class="cta-desc">如果你正在为验收报告、测试体系或从零搭建发愁，可以直接访问个人品牌官网了解资质、服务与案例，也可以先和我的 AI 分身对话，快速梳理需求与交付范围。</p>
+            <div class="btn-row">
+                <a href="tel:18336972050" class="btn btn-primary">立即拨打 18336972050</a>
+                <a href="https://www.one-person-testing.top/chat.html" class="btn btn-secondary">与 AI 分身对话</a>
+            </div>
+            <div class="cta-contact">
+                官网：<a href="https://www.one-person-testing.top/">https://www.one-person-testing.top/</a> ｜
+                邮箱：<a href="mailto:mars2728@qq.com">mars2728@qq.com</a> ｜
+                GitHub：<a href="https://github.com/bingfeng288">github.com/bingfeng288</a> ｜
+                深圳可面谈，全国远程交付
+            </div>
+        </div>
+    </div>
+</section>
 
 <footer class="foot">
-  本文所涉资质、经历与服务内容均可在 <a href="https://www.one-person-testing.top/">个人品牌官网</a> 核验。转载请保留作者署名与原文链接。
+    <div class="container">
+        <div class="foot-brand">
+            <img src="brand-logo/logo-mark.svg" alt="" width="24" height="24">
+            <span>柳秉含 · 软件评测师 | AI 加速测试交付</span>
+        </div>
+        <div>本文资质与经历均可在 <a href="https://www.one-person-testing.top/">个人品牌官网</a> 核验 · 转载请保留作者署名与原文链接</div>
+    </div>
 </footer>
 
+<script>
+  window.addEventListener('scroll', function () {
+    var nav = document.getElementById('navbar');
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+</script>
 <script src="analytics.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98a7cc3588b74c8e8f66ef983af2d77c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
